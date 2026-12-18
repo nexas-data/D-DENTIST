@@ -18,7 +18,8 @@ npm start          # servește out/ pe http://localhost:3000
 Unelte suplimentare:
 
 ```bash
-node scripts/placeholders.mjs                                    # regenerează imaginile placeholder
+node scripts/illustrations.mjs                                   # regenerează ilustrațiile vectoriale din public/images
+node scripts/placeholders.mjs                                    # (opțional) revine la dreptunghiuri gri cu dimensiunea
 node scripts/screenshots.mjs http://localhost:3000 docs/screenshots  # capturi 1440/1024/768/390 + erori consolă
 node scripts/build-artifact.mjs                                  # variantă cu căi relative (artifact/) pentru găzduire într-un subfolder
 python3 scripts/patch-ovo.py Ovo-Regular.ttf app/fonts/ddent-serif.woff2  # regenerează fontul titlurilor (fonttools + brotli)
@@ -39,14 +40,19 @@ python3 scripts/patch-ovo.py Ovo-Regular.ttf app/fonts/ddent-serif.woff2  # rege
 | `components/ui.tsx` | butoane, eyebrow, contor, marquee |
 | `SPEC.md` | măsurătorile din șablon (fonturi, culori, spațiere, animații, sloturi imagini) |
 | `docs/screenshots/` | capturi full-page la cele 4 lățimi |
-| `scripts/` | placeholdere, capturi, build artefact, patch font |
+| `scripts/` | ilustrații, placeholdere, capturi, build artefact, patch font |
 
 Ancore: `#acasa`, `#despre`, `#servicii`, `#echipa`, `#testimoniale`, `#programare`, `#preturi`, `#blog`, `#faq`, `#contact`.
 
-## Placeholdere imagini (`public/images`, SVG gri cu dimensiunea)
+## Imagini (`public/images`, ilustrații vectoriale SVG)
 
-Au aceleași nume și proporții ca sloturile din șablon. Înlocuiește-le cu fotografii proprii; dacă folosești
-`.jpg`/`.webp`, schimbă extensia în `lib/content.ts`.
+Toate imaginile sunt ilustrații plate desenate în cod (`scripts/illustrations.mjs`), în paleta site-ului:
+cabinet cu scaun stomatologic, dinte cu periuță, zâmbet, instrumente, radiografie pe tabletă, implant,
+înainte/după etc. Echipa și testimonialele folosesc **portrete abstracte** (fără trăsături faciale), ca să nu
+pară persoane reale. Nicio imagine nu provine din șablon.
+
+Au aceleași nume și proporții ca sloturile din șablon. Când ai fotografii proprii (mai ales cu echipa),
+înlocuiește fișierele; dacă folosești `.jpg`/`.webp`, schimbă extensia în `lib/content.ts`.
 
 | Fișier | Dimensiune | Unde apare |
 |---|---|---|
@@ -76,7 +82,8 @@ grep -rn TODO lib components
 - **Social** (`SOCIAL`): Facebook, Instagram, X/Twitter, LinkedIn; linkurile medicilor din cardurile echipei (`components/Sections1.tsx`).
 - **Nume medici**: DR1, DR2, DR3 sunt nume de test.
 - **Testimoniale**: DR4–DR7 și textele sunt de test — înlocuiește cu recenzii reale, cu acordul pacienților.
-- **Logo-uri parteneri**: 6 placeholdere în banda de sub testimoniale.
+- **Logo-uri parteneri**: 6 mărci generice „Partener” în banda de sub testimoniale.
+- **Fotografii**: ilustrațiile (în special portretele echipei) se înlocuiesc cu fotografii reale ale clinicii.
 - **Video**: linkul videoclipului de prezentare (`SERVICES.video.url`).
 - **Formular programare** (`components/Sections2.tsx`): momentan afișează doar confirmarea; conectează-l la un backend / serviciu de email.
 - **Newsletter** (`components/Sections3.tsx`): conectează la Mailchimp / Brevo etc.

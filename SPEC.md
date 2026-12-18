@@ -88,7 +88,7 @@ Overlay video: `bg-black/50`. Filtru „înainte”: `sepia(0.4) saturate(1.5) h
 
 Nu există animații de apariție la scroll pe secțiuni în șablon (verificat: niciun element ascuns înainte de scroll).
 
-## Sloturi imagini (placeholdere în `public/images`, aceleași nume ca în șablon, extensia `.svg`)
+## Sloturi imagini (ilustrații vectoriale proprii în `public/images` — `scripts/illustrations.mjs`; aceleași nume ca în șablon, extensia `.svg`)
 | Fișier | Dimensiune | Raport afișat |
 |---|---|---|
 | `hero/home-marquee/01–04` | 600×500 | `clamp(280px,80vw,600px)` × `clamp(300px,56vw,500px)` |
