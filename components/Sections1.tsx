@@ -1,212 +1,238 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
-import { ABOUT, CONTACT, HERO, MARQUEE, MISSION, SERVICES } from '../lib/content';
-import { ArrowIcon, Button, Check, Counter, EASE, Eyebrow, Reveal, RevealImage, SectionHeading } from './ui';
+import { CheckIcon, EnvelopeIcon, FirstAidKitIcon, LinkedinLogoIcon, PhoneIcon, PlayIcon, ShieldCheckIcon, SmileyIcon, SparkleIcon, SunIcon, TwitterLogoIcon, XIcon, ArrowRightIcon } from '@phosphor-icons/react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { ABOUT, CONTACT, HERO, MISSION, SERVICES, TEAM } from '../lib/content';
+import { ArrowButton, btn, Counter, Eyebrow, H2, Marquee } from './ui';
 
-/* 1. HERO */
-export function Hero() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '12%']);
-  const words = HERO.title.split(' ');
+const CURVE = 'polygon(0% 0%, 10% 3%, 20% 5%, 30% 6.5%, 40% 7.5%, 50% 8%, 60% 7.5%, 70% 6.5%, 80% 5%, 90% 3%, 100% 0%, 100% 100%, 90% 97%, 80% 95%, 70% 93.5%, 60% 92.5%, 50% 92%, 40% 92.5%, 30% 93.5%, 20% 95%, 10% 97%, 0% 100%)';
 
+export function PhoneButton() {
   return (
-    <section id="acasa" ref={ref} className="relative overflow-hidden bg-surface pb-16 pt-[120px] md:pb-24 md:pt-[150px]">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-accent/30 blur-3xl" />
-      <div className="relative mx-auto grid max-w-site items-center gap-12 px-5 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-        <div>
-          <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-            <Eyebrow>{HERO.eyebrow}</Eyebrow>
-          </motion.div>
-          <h1 className="mt-5 font-heading text-[44px] font-extrabold leading-[1.04] tracking-[-0.03em] text-ink sm:text-[56px] lg:text-[68px]">
-            {words.map((w, i) => (
-              <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
-                <motion.span
-                  className="inline-block"
-                  initial={reduce ? false : { y: '110%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, delay: 0.1 + i * 0.08, ease: EASE }}
-                >
-                  {w}{i < words.length - 1 ? '\u00A0' : ''}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
-          <motion.p
-            className="mt-6 max-w-[520px] text-[17px] leading-[1.65] text-body md:text-[18px]"
-            initial={reduce ? false : { y: 24 }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
-          >
-            {HERO.subtitle}
-          </motion.p>
-          <motion.div
-            className="mt-9 flex flex-wrap items-center gap-4"
-            initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.65, ease: EASE }}
-          >
-            <Button href="#programare">{HERO.primary}</Button>
-            <a href={CONTACT.phoneHref} className="group flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 bg-white text-primary transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" /></svg>
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[13px] text-body">Sună-ne direct</span>
-                <span className="block text-[16px] font-semibold text-ink">{CONTACT.phoneDisplay}</span>
-              </span>
-            </a>
-          </motion.div>
-        </div>
+    <a className={btn('ghost')} href={CONTACT.phoneHref}>
+      <PhoneIcon size={20} weight="fill" aria-hidden />
+      {CONTACT.phoneDisplay}
+    </a>
+  );
+}
 
-        <motion.div
-          className="relative"
-          initial={reduce ? false : { scale: 0.94 }} animate={{ scale: 1 }} transition={{ duration: 1.2, delay: 0.2, ease: EASE }}
-        >
-          <div className="relative aspect-[640/760] overflow-hidden rounded-xl2">
-            <motion.img src="images/hero-main.svg" alt="Medic D DENT cu un pacient" style={{ y: imgY, scale: 1.12 }} className="h-full w-full object-cover" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/35 to-transparent" />
-          </div>
-          <motion.div
-            className="absolute -left-4 bottom-8 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-card sm:-left-10"
-            initial={reduce ? false : { opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
-          >
-            <div className="flex -space-x-3">
-              {[1, 2, 3].map((n) => (
-                <img key={n} src={`images/hero-badge-avatar-${n}.svg`} alt="" className="h-10 w-10 rounded-full border-2 border-white object-cover" />
-              ))}
+/* 1. HERO + 2. MISIUNE (în șablon fac parte din aceeași secțiune) */
+export function Hero() {
+  return (
+    <section id="acasa" className="relative overflow-hidden bg-gradient-to-b from-primary/10 to-background pt-44 md:pt-44 lg:pt-52">
+      <div className="container mx-auto">
+        <div className="space-y-8 text-center">
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-background py-1 pl-1 pr-4 font-ui text-xs font-semibold uppercase tracking-wide text-primary">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
+                <ToothBadge />
+              </div>
+              {HERO.eyebrow}
             </div>
-            <span className="text-[14px] font-semibold text-ink">{HERO.badge}</span>
-          </motion.div>
-          <motion.div
-            className="absolute -right-2 top-8 rounded-2xl bg-primary px-5 py-4 text-white shadow-card sm:-right-6"
-            initial={reduce ? false : { opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.05, ease: EASE }}
-          >
-            <span className="block font-heading text-[28px] font-extrabold leading-none">98%</span>
-            <span className="text-[13px] text-white/80">rată de satisfacție</span>
-          </motion.div>
-        </motion.div>
+            <h1 className="mx-auto max-w-3xl font-heading text-5xl leading-tight tracking-tight text-foreground md:text-7xl md:leading-tight lg:text-8xl lg:leading-tight">
+              {HERO.title}
+            </h1>
+            <p className="mx-auto max-w-2xl font-body text-lg text-foreground/70">{HERO.subtitle}</p>
+          </div>
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <ArrowButton href="#programare">{HERO.primary}</ArrowButton>
+            <PhoneButton />
+          </div>
+        </div>
+      </div>
+
+      <div className="relative mt-16 md:mt-24">
+        <div style={{ clipPath: CURVE }}>
+          <Marquee animation="animate-marquee-hero">
+            {HERO.images.map((im) => (
+              <div key={im.src} className="group mx-2 overflow-hidden rounded-lg transition-all duration-300 sm:mx-4 sm:rounded-xl" style={{ width: 'clamp(280px, 80vw, 600px)', height: 'clamp(300px, 56vw, 500px)', aspectRatio: '10 / 7' }}>
+                <img className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" src={im.src} alt={im.alt} width={600} height={500} />
+              </div>
+            ))}
+          </Marquee>
+        </div>
+      </div>
+
+      <div className="container mx-auto mt-24">
+        <div className="space-y-20 text-center md:space-y-24">
+          <div>
+            <Eyebrow>{MISSION.eyebrow}</Eyebrow>
+            <h2 className="mx-auto mt-4 max-w-4xl font-heading text-4xl leading-tight tracking-tight text-foreground md:text-5xl md:leading-tight lg:text-6xl lg:leading-tight">{MISSION.text}</h2>
+          </div>
+          <div className="relative flex flex-col items-center">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              <img className="-rotate-3" src={MISSION.signature} alt="" width={400} height={200} />
+            </div>
+            <div className="relative z-10 mb-6 h-20 w-20 overflow-hidden rounded-full">
+              <img className="h-full w-full object-cover" src={MISSION.avatar} alt={MISSION.name} width={128} height={128} />
+            </div>
+            <div className="relative z-10 font-heading text-2xl text-foreground">{MISSION.name}</div>
+            <div className="relative z-10 mt-2 font-body text-base text-foreground/70">{MISSION.role}</div>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {MISSION.images.map((im) => (
+              <div key={im.src} className="relative aspect-4/3 overflow-hidden rounded-xl">
+                <img className="absolute inset-0 h-full w-full object-cover" src={im.src} alt={im.alt} loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/* 2. BANDĂ MISIUNE */
-export function Mission() {
+function ToothBadge() {
   return (
-    <section className="bg-ink py-20 md:py-28">
-      <div className="mx-auto max-w-[960px] px-5 text-center md:px-8">
-        <Reveal><Eyebrow light>{MISSION.eyebrow}</Eyebrow></Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-6 font-heading text-[24px] font-semibold leading-[1.4] tracking-[-0.01em] text-white md:text-[34px]">
-            „{MISSION.text}”
-          </p>
-        </Reveal>
-        <Reveal delay={0.2} className="mt-10 flex items-center justify-center gap-4">
-          <img src="images/founder-signature.svg" alt={MISSION.name} className="h-14 w-14 rounded-full object-cover" />
-          <div className="text-left">
-            <span className="block font-heading text-[18px] font-bold text-white">{MISSION.name}</span>
-            <span className="text-[14px] text-white/60">{MISSION.role}</span>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" className="text-primary" aria-hidden>
+      <path d="M171.4 32c-17 0-31.9 8.6-43.4 17.1C116.5 40.6 101.6 32 84.6 32 51.6 32 32 63.5 32 93.3c0 29.6 9.5 51.4 18.8 72.5 6.7 15.3 13.6 31.1 17.3 49.6 3.2 16 10.5 24.6 21.6 24.6 17.6 0 22-23.2 25.6-41.9 2.9-15.1 5.6-29.4 12.7-29.4s9.8 14.3 12.7 29.4c3.6 18.7 8 41.9 25.6 41.9 11.1 0 18.4-8.6 21.6-24.6 3.7-18.5 10.6-34.3 17.3-49.6 9.3-21.1 18.8-42.9 18.8-72.5C224 63.5 204.4 32 171.4 32Z" />
+    </svg>
   );
 }
 
 /* 3. DESPRE NOI */
 export function About() {
   return (
-    <section id="despre" className="py-20 md:py-32">
-      <div className="mx-auto grid grid-cols-1 max-w-site items-center gap-14 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
-        <div className="relative pb-16 pr-10 sm:pr-24">
-          <RevealImage src="images/about-1.svg" alt="Cabinetul D DENT" className="aspect-[600/720] rounded-xl2" />
-          <div className="absolute bottom-0 right-0 w-[48%] rounded-xl2 border-[6px] border-white bg-white shadow-card">
-            <RevealImage src="images/about-2.svg" alt="Tratament stomatologic" className="aspect-[420/500] rounded-[22px]" />
-          </div>
-        </div>
+    <section id="despre" className="relative overflow-hidden bg-background py-20 md:py-24 lg:py-32">
+      <div className="container mx-auto">
         <div>
-          <SectionHeading eyebrow={ABOUT.eyebrow} title={ABOUT.title} />
-          {ABOUT.paragraphs.map((p, i) => (
-            <Reveal key={i} delay={0.1 + i * 0.05}><p className="mt-5 text-[17px] leading-[1.7] text-body">{p}</p></Reveal>
-          ))}
-          <ul className="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2">
-            {ABOUT.points.map((pt, i) => (
-              <Reveal as="li" key={pt} delay={0.05 * i} y={20} className="flex items-center gap-3 text-[16px] font-medium text-ink">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-light text-primary"><Check className="h-3.5 w-3.5" /></span>
-                {pt}
-              </Reveal>
-            ))}
-          </ul>
-          <Reveal delay={0.2} className="mt-10"><Button href="#servicii">{ABOUT.cta}</Button></Reveal>
+          <Eyebrow>{ABOUT.eyebrow}</Eyebrow>
+          <h2 className={`mt-4 ${H2}`}>{ABOUT.title}</h2>
         </div>
-      </div>
-      <div className="mx-auto mt-20 max-w-site px-5 md:px-8">
-        <div className="grid gap-grid-cols-1 6 rounded-xl2 bg-surface p-8 sm:grid-cols-3 md:p-12">
-          {ABOUT.stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.1} className={`text-center ${i > 0 ? 'sm:border-l sm:border-line' : ''}`}>
-              <span className="block font-heading text-[52px] font-extrabold leading-none tracking-[-0.03em] text-primary md:text-[64px]">
-                <Counter value={s.value} suffix={s.suffix} />
-              </span>
-              <span className="mt-3 block text-[16px] font-medium text-body">{s.label}</span>
-            </Reveal>
-          ))}
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-20 lg:grid-cols-5 lg:gap-16">
+          <div className="space-y-16 lg:col-span-3">
+            <div className="space-y-6">
+              {ABOUT.paragraphs.map((p) => <p key={p} className="font-body text-base leading-relaxed text-foreground/70">{p}</p>)}
+            </div>
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {ABOUT.points.map((pt) => (
+                <li key={pt} className="flex items-center gap-3">
+                  <CheckIcon size={20} className="shrink-0 text-primary" aria-hidden />
+                  <span className="font-body text-base font-medium text-foreground">{pt}</span>
+                </li>
+              ))}
+            </ul>
+            <ArrowButton href="#servicii">{ABOUT.cta}</ArrowButton>
+            <div className="h-px bg-foreground/10" />
+            <div className="grid grid-cols-2 gap-12 sm:grid-cols-3">
+              {ABOUT.stats.map((s) => (
+                <div key={s.label}>
+                  <div className="font-heading text-5xl text-foreground md:text-6xl"><Counter value={s.value} suffix={s.suffix} /></div>
+                  <div className="mt-2 font-body text-base text-foreground/70">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="relative h-full min-h-[400px] overflow-hidden rounded-2xl lg:col-span-2 lg:min-h-0">
+            <img className="absolute inset-0 h-full w-full object-cover" src={ABOUT.image.src} alt={ABOUT.image.alt} loading="lazy" />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/* 4. SERVICII */
+const ICONS = { sparkle: SparkleIcon, kit: FirstAidKitIcon, smiley: SmileyIcon, shield: ShieldCheckIcon, sun: SunIcon } as const;
+
+/* 4. SERVICII + 5. BANDA „Grijă pentru tine, mereu” (video) */
 export function Services() {
+  const [video, setVideo] = useState(false);
+  useEffect(() => {
+    if (!video) return;
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && setVideo(false);
+    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
+  }, [video]);
+
   return (
-    <section id="servicii" className="bg-surface py-20 md:py-32">
-      <div className="mx-auto max-w-site px-5 md:px-8">
-        <SectionHeading eyebrow={SERVICES.eyebrow} title={SERVICES.title} center />
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.items.map((s, i) => (
-            <Reveal as="article" key={s.title} delay={(i % 3) * 0.1}
-              className="group flex flex-col overflow-hidden rounded-card bg-white shadow-soft transition-all duration-500 ease-smooth hover:-translate-y-2 hover:shadow-card">
-              <div className="relative aspect-[640/440] overflow-hidden">
-                <img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-110" />
-                <div className="absolute inset-0 bg-primary/0 transition-colors duration-500 group-hover:bg-primary/15" />
-              </div>
-              <div className="flex flex-1 flex-col p-7">
-                <h3 className="font-heading text-[22px] font-bold tracking-[-0.01em] text-ink">{s.title}</h3>
-                <p className="mt-3 flex-1 text-[16px] leading-[1.65] text-body">{s.text}</p>
-                <a href="#programare" className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-primary">
-                  <span className="relative">
-                    {SERVICES.cta}
-                    <span className="absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-smooth group-hover:origin-left group-hover:scale-x-100" />
-                  </span>
-                  <ArrowIcon className="h-4 w-4 transition-transform duration-500 ease-smooth group-hover:rotate-45" />
+    <section id="servicii" className="relative overflow-hidden bg-gradient-to-b from-primary/10 to-background py-20 md:py-24 lg:py-32">
+      <div className="container mx-auto">
+        <div className="space-y-8 text-center">
+          <div className="space-y-4">
+            <Eyebrow>{SERVICES.eyebrow}</Eyebrow>
+            <h2 className={`mx-auto max-w-3xl ${H2}`}>{SERVICES.title}</h2>
+          </div>
+          <ArrowButton href="#despre">{SERVICES.cta}</ArrowButton>
+        </div>
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {SERVICES.items.map((s) => {
+            const Icon = ICONS[s.icon];
+            return (
+              <div key={s.title} className="group rounded-2xl bg-background p-8 transition-all duration-normal hover:shadow-lg">
+                <Icon size={40} className="mb-6 text-primary" aria-hidden />
+                <h3 className="mb-3 font-heading text-3xl text-foreground">{s.title}</h3>
+                <p className="mb-6 mt-16 font-body text-base text-foreground/70">{s.text}</p>
+                <a className="inline-flex items-center gap-2 font-body text-sm font-medium text-primary transition-all duration-fast hover:text-primary-dark group-hover:gap-3" href="#programare">
+                  {SERVICES.link}<ArrowRightIcon size={16} weight="bold" aria-hidden />
                 </a>
               </div>
-            </Reveal>
-          ))}
+            );
+          })}
+        </div>
+        <div className="mt-16 lg:mt-20">
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl md:aspect-video">
+            <img className="absolute inset-0 h-full w-full object-cover" src={SERVICES.video.image} alt={SERVICES.video.alt} loading="lazy" />
+            <div className="absolute inset-0 bg-black/50" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 md:gap-6 md:p-12">
+              <h2 className="text-center font-heading text-3xl text-white sm:text-4xl md:text-5xl lg:text-6xl">{SERVICES.video.title}</h2>
+              <button onClick={() => setVideo(true)} className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/20 backdrop-blur-sm transition-all duration-normal hover:scale-110 hover:bg-white/30 md:h-20 md:w-20" aria-label="Pornește videoclipul">
+                <PlayIcon size={28} weight="fill" className="text-white" aria-hidden />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
+      <AnimatePresence>
+        {video && (
+          <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setVideo(false)} role="dialog" aria-modal="true" aria-label={SERVICES.video.title}>
+            <motion.div className="relative aspect-video w-full max-w-5xl overflow-hidden rounded-2xl bg-[#C9CFD2]" initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} onClick={(e) => e.stopPropagation()}>
+              {SERVICES.video.url ? (
+                <iframe className="h-full w-full" src={SERVICES.video.url} title={SERVICES.video.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+              ) : (
+                <div className="flex h-full items-center justify-center font-body text-lg font-semibold text-[#6B757A]">VIDEO 1920×1080 — de adăugat</div>
+              )}
+              <button className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-foreground" onClick={() => setVideo(false)} aria-label="Închide videoclipul"><XIcon size={20} aria-hidden /></button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
 
-/* 5. MARQUEE */
-export function Marquee() {
-  const items = Array.from({ length: 8 });
+/* 6. ECHIPĂ */
+export function Team() {
   return (
-    <section aria-label={MARQUEE} className="overflow-hidden bg-primary py-7 md:py-9">
-      <div className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
-        {[0, 1].map((k) => (
-          <div key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
-            {items.map((_, i) => (
-              <span key={i} className="flex items-center whitespace-nowrap font-heading text-[30px] font-bold tracking-[-0.01em] text-white md:text-[44px]">
-                {MARQUEE}
-                <svg viewBox="0 0 24 24" className="mx-8 h-7 w-7 text-accent md:mx-12 md:h-9 md:w-9" fill="currentColor" aria-hidden>
-                  <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" />
-                </svg>
-              </span>
-            ))}
+    <section id="echipa" className="relative overflow-hidden bg-background pb-20 md:pb-24 lg:pb-32">
+      <div className="container mx-auto">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <Eyebrow>{TEAM.eyebrow}</Eyebrow>
+            <h2 className={`mt-4 max-w-xl ${H2}`}>{TEAM.title}</h2>
           </div>
-        ))}
+          <ArrowButton href="#echipa" className="shrink-0 self-start md:self-auto">{TEAM.cta}</ArrowButton>
+        </div>
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+          {TEAM.members.map((m) => (
+            <div key={m.name} className="group relative aspect-3/4 overflow-hidden rounded-2xl">
+              <img className="absolute inset-0 h-full w-full object-cover transition-transform duration-normal group-hover:scale-105" src={m.image} alt={m.name} loading="lazy" />
+              <div className="absolute bottom-2 left-2 right-2 rounded-xl bg-white p-6">
+                <div className="flex items-end justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate font-heading text-xl text-foreground md:text-2xl">{m.name}</h3>
+                    <p className="mt-1 truncate font-body text-sm text-foreground/70">{m.role}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+                    {/* TODO: linkurile reale ale fiecărui medic */}
+                    <a className="text-primary transition-colors duration-fast hover:text-primary/80" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label={`${m.name} pe LinkedIn`}><LinkedinLogoIcon size={20} weight="fill" aria-hidden /></a>
+                    <a className="text-primary transition-colors duration-fast hover:text-primary/80" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label={`${m.name} pe X`}><TwitterLogoIcon size={20} weight="fill" aria-hidden /></a>
+                    <a className="text-primary transition-colors duration-fast hover:text-primary/80" href={`mailto:${CONTACT.email}`} aria-label={`Email ${m.name}`}><EnvelopeIcon size={20} weight="fill" aria-hidden /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

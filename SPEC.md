@@ -1,76 +1,113 @@
-# SPEC.md — D DENT (specificație de design)
+# SPEC.md — D DENT (măsurători din șablonul de referință)
 
-> **Important – stare măsurători:** șablonul de referință `https://astra-template-plum.vercel.app/`
-> **nu a putut fi deschis** din mediul de lucru (rețeaua containerului blochează domeniul:
-> `HTTP 403 – no rule or network setting allows this host`). Prin urmare **Pasul 1 (analiza cu
-> Playwright, stilurile computate și diff-ul vizual) NU a fost făcut pe șablon.**
->
-> Valorile de mai jos sunt **valorile implementate** în site (nu măsurători din șablon). Toate sunt
-> centralizate în `tailwind.config.ts`, `app/layout.tsx` și `app/globals.css`, ca să poată fi
-> înlocuite rapid cu valorile reale după ce domeniul este permis (vezi „Pași rămași” în README).
+Sursă: `https://astra-template-plum.vercel.app/`, analizat cu Playwright la 1440 / 1024 / 768 / 390 px
+(capturi full-page, arbore DOM cu clase, stiluri computate, fișierul CSS compilat). Șablonul e construit cu
+Next.js + Tailwind CSS v4; clasele lui au fost transpuse 1:1 în Tailwind v3 (vezi `tailwind.config.ts`).
 
-## Tipografie
-| Rol | Font | Greutăți | Dimensiune (mobil → desktop) | Line-height | Letter-spacing |
-|---|---|---|---|---|---|
-| H1 hero | Plus Jakarta Sans | 800 | 44 → 56 → 68 px | 1.04 | -0.03em |
-| H2 secțiuni | Plus Jakarta Sans | 700 | 34 → 48 px (CTA 52) | 1.10 | -0.02em |
-| H3 carduri | Plus Jakarta Sans | 700 | 20–22 px | 1.3 | -0.01em |
-| Eyebrow | Inter | 600, UPPERCASE | 13 px | — | 0.14em |
-| Text | Inter | 400/500 | 16–18 px | 1.65–1.7 | 0 |
-| Butoane | Inter | 600 | 15 px | — | 0 |
-| Marquee | Plus Jakarta Sans | 700 | 30 → 44 px | — | -0.01em |
+## Fonturi
+| Rol | Familie (șablon) | Folosit în D DENT | Greutate |
+|---|---|---|---|
+| Titluri (`font-heading`) | **Ovo** | **DDent Serif** = Ovo + glifele ă Ă ș Ș ț Ț (Ovo nu le are; adăugate cu `scripts/patch-ovo.py`, licență OFL, redenumit) | 400 |
+| Text (`font-body`) | **Inter** | Inter (latin + latin-ext) | 400 / 500 |
+| Butoane, eyebrow, logo (`font-ui`) | **Onest** | Onest (latin + latin-ext) | 500 / 600 |
 
-Fonturi încărcate cu `next/font/google` (subseturi `latin` + `latin-ext` pentru diacritice).
+## Scara tipografică (Tailwind)
+| Element | Clase | Valori la 1440 px |
+|---|---|---|
+| H1 hero | `text-5xl md:text-7xl lg:text-8xl leading-tight tracking-tight` | 96px / 120px, −2.4px |
+| H2 secțiuni | `text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight` | 60px / 75px, −1.5px |
+| Text misiune | ca H2, `max-w-4xl`, centrat | 60px / 75px |
+| Eyebrow | `text-xs font-ui font-semibold uppercase tracking-wide text-primary` | 12px / 16px, +0.3px |
+| Subtitlu hero / CTA | `text-lg` | 18px / 28px |
+| Paragrafe | `text-base leading-relaxed text-foreground/70` | 16px / 26px |
+| Titlu card serviciu | `text-3xl font-heading` | 30px / 36px |
+| Titlu prețuri / blog / testimonial | `text-2xl font-heading` | 24px / 32px |
+| Preț | `text-5xl sm:text-6xl font-heading` | 60px |
+| Statistici | `text-5xl md:text-6xl font-heading` | 60px |
+| Navigație | `text-sm font-medium text-foreground/70` | 14px / 20px |
+| Butoane | `text-sm font-ui font-medium` | 14px / 20px |
 
 ## Culori
 | Token | Hex | Utilizare |
 |---|---|---|
-| `ink` | `#0B2530` | titluri, bandă misiune, footer, card preț evidențiat |
-| `body` | `#4A5D66` | paragrafe |
-| `primary` | `#0E6E6A` | butoane, accente, marquee, CTA |
-| `primary-dark` | `#0A524F` | hover butoane, gradient CTA |
-| `primary-light` | `#E3F2EF` | fundal iconițe bifă |
-| `accent` | `#9FE0D1` | eyebrow pe fundal închis, badge, newsletter |
-| `surface` | `#F4F8F7` | secțiuni alternante |
-| `line` | `#DCE6E4` | borduri, separatoare |
-| stele | `#F5B83D` | rating testimoniale |
+| `primary` | `#155dfc` | butoane, eyebrow, iconițe, bara de sus, banda „Ne găsești și pe” |
+| `primary-dark` | `#1447e6` | hover butoane |
+| `primary-light` | `#3080ff` | link „Contactează-ne” pe fundal închis |
+| `foreground` | `#0f172b` | titluri, text principal, buton „Programează-te” din navbar |
+| `foreground-muted` | `#62748e` | text secundar (prețuri, blog) |
+| `background` | `#ffffff` | carduri, secțiuni albe |
+| `background-secondary` | `#f6f8fa` | Prețuri, FAQ, CTA |
+| `background-tertiary` | `#e7ebef` | Testimoniale, slider înainte/după, Programare, Blog |
+| `border` | `#dadfe4` | borduri carduri preț / FAQ |
+| `slate-950` | `#020618` | bara „Ai nevoie de un plan personalizat?” |
+| succes | `#00bb7f` | bifele din planuri |
+| overlay marquee logo-uri | `#e2e8f0` | gradient 200px la margini |
+| footer | `primary/10` → `#e8effe` (opac), bara de jos `primary/3` → `#e1eafe` |
 
-Gradiente: CTA `from-primary-dark via-primary/90 to-primary/60` (stânga→dreapta); overlay imagini
-`from-ink/60 → transparent` (jos→sus); blob hero `accent/30` blur 64px.
+Gradiente: hero, servicii și CTA folosesc `bg-gradient-to-b from-primary/10 to-background` (CTA: `to-background-secondary`).
+Overlay video: `bg-black/50`. Filtru „înainte”: `sepia(0.4) saturate(1.5) hue-rotate(-10deg)`.
 
-## Layout
-- max-width conținut: **1240 px**; padding lateral 20 px (mobil) / 32 px (≥768).
-- Padding vertical secțiuni: 80 px (mobil) / 128 px (≥768). Hero: top 120/150 px.
-- Gap grile: 24 px carduri, 48–80 px coloane.
-- Breakpoint-uri Tailwind: sm 640, md 768, lg 1024, xl 1280. Navbar complet ≥1024, meniu burger sub.
+## Layout și spațiere
+- `.container`: lățime 100%, `margin: auto`, padding orizontal 16px, max-width 640 / 768 / 1024 / 1280 / 1536 la breakpoint-urile sm/md/lg/xl/2xl (la 1440 px conținutul are 1248 px).
+- Secțiuni: `py-20 md:py-24 lg:py-32` (80 / 96 / 128 px). Echipa și CTA au doar `pb-*` (continuă secțiunea anterioară).
+- Hero: `pt-44 lg:pt-52` (176 / 208 px) sub header-ul fix (bară de sus 36 px + nav 80 px).
+- Header-ul titlurilor → conținut: `mt-16 lg:mt-20`. Grile de carduri: `gap-6` (prețuri `lg:gap-8`).
+- Despre: grilă 5 coloane (3 + 2), `gap-12 lg:gap-16`, coloana stângă `space-y-16`.
+- Testimoniale: 2 coloane de carduri (`gap-4`, a doua decalată `sm:mt-8`) + text la dreapta, `lg:gap-20`.
+- Programare: formular suprapus peste imagine (`lg:-mr-12`, imagine `lg:-my-2`), card `p-6 sm:p-8 lg:p-10`.
 
 ## Raze, umbre, z-index
-- `rounded-card` 20 px (carduri servicii, echipă, testimoniale, blog, FAQ); `rounded-xl2` 28 px (imagini mari, prețuri, CTA, formular); butoane `rounded-full`.
-- `shadow-soft`: `0 4px 14px rgba(11,37,48,.08)`; `shadow-card` (hover): `0 10px 30px -12px rgba(11,37,48,.18)`.
-- z-index: header 50, meniu mobil 55, buton burger 60.
+- Raze: `rounded-lg` 12px (inputuri, bara preț), `rounded-xl` 16px (imagini misiune, FAQ, card nume echipă), `rounded-2xl` 24px (carduri, imagini mari), `rounded-3xl` 24px (CTA), butoane `rounded-full`.
+- Umbre: `shadow-sm` header la scroll; `hover:shadow-lg` carduri servicii; `hover:shadow-md` prețuri și blog; `shadow-xl` dropdown; `shadow-2xl` mâner slider.
+- z-index: header 50, dropdown 50, modal video 100.
 
-## Animații (Framer Motion + CSS)
+## Butoane
+- Primar: `h-13 (52px) px-8 rounded-full bg-primary text-white hover:bg-primary-dark`, săgeată 20px, `gap-4`.
+- Navbar: `h-11 (44px) px-6 bg-foreground text-background hover:bg-foreground/90`.
+- Telefon (ghost): `h-13 px-8 text-foreground hover:bg-foreground/5`, icon telefon în stânga.
+- Outline (planuri): `border-2 border-primary text-primary hover:bg-primary/10`.
+- Tranziții: `transition-all 150ms cubic-bezier(0.4, 0, 0.2, 1)`.
+
+## Animații și interacțiuni (observate în șablon)
 | Element | Comportament | Durată / easing |
 |---|---|---|
-| Easing global | `cubic-bezier(0.22, 1, 0.36, 1)` | — |
-| Reveal la scroll | fade + translateY 40px → 0, o singură dată, la 20% vizibil | 0.8 s, decalaj 0.1 s între carduri |
-| H1 hero | fiecare cuvânt urcă din mască (`y 110% → 0`) | 0.9 s, stagger 0.08 s |
-| Imagine hero | scale 0.94 → 1 + parallax la scroll (0 → 12%) | 1.2 s |
-| Badge-uri hero | slide-in din stânga / de sus | 0.8 s, delay 0.9–1.05 s |
-| Imagini (despre, echipă, programare) | clip-path inset 12% → 0 + zoom 1.15 → 1 | 1.1 s / 1.4 s |
-| Navbar | sticky; după 20 px fundal alb 85% + blur + umbră, înălțime 88 → 72 px; se ascunde la scroll în jos după 400 px și reapare la scroll în sus | 0.5 s / 0.45 s |
-| Link activ navbar | punct animat (`layoutId`) sub secțiunea curentă | spring |
-| Meniu mobil | dezvăluire circulară (clip-path circle) + linkuri în stagger | 0.6 s, 0.05 s |
-| Butoane | săgeata iese sus-dreapta și o copie intră de jos-stânga; fundal schimbat | 0.5 s / 0.3 s |
-| Carduri servicii/prețuri | ridicare -8 px + umbră; imagine zoom 1.1; subliniere „Află mai multe” | 0.5–0.7 s |
-| Contoare | 0 → valoare când 60% din element e vizibil | 2 s, `cubic-bezier(.16,1,.3,1)` |
-| Marquee | bandă infinită, pauză la hover | 30 s linear |
-| Testimoniale | slider scroll-snap, butoane ←/→, taste săgeți, puncte, autoplay 5 s (pauză la hover/focus) | smooth |
-| FAQ | acordeon cu înălțime animată, „+” se transformă în „–” | 0.45 s / 0.35 s |
-| `prefers-reduced-motion` | toate animațiile dezactivate | — |
+| Pagină | fade-in la încărcare (wrapper `opacity 0 → 1`) | 0.5 s |
+| Header | fix; la scroll primește `bg-background/80 backdrop-blur-md shadow-sm` | 150 ms |
+| Dropdown Servicii / Pagini | apare la hover, `dropdownSlideIn` (opacity 0→1, translateY −10px→0) | 0.2 s |
+| Meniu mobil | panou sub nav, grupuri care se deschid | 0.25 s |
+| Marquee imagini hero | bandă infinită, decupată curbat (`clip-path: polygon(...)`), zoom imagine 1.1 la hover | 50.56 s linear; zoom 500 ms |
+| Marquee logo-uri | bandă infinită, pauză la hover, gradient la margini, logo opacity 0.5→1 la hover | 32.4 s linear; 300 ms |
+| Carduri servicii | `hover:shadow-lg`, săgeata „Află mai multe” se depărtează (`gap-2 → gap-3`) | 150 ms |
+| Buton play video | `hover:scale-110 hover:bg-white/30` | 150 ms |
+| Echipă / blog | zoom imagine 1.05 la hover; titlul blogului devine albastru | 150 ms |
+| Slider înainte/după | tragere orizontală (mouse / touch), mâner cu `hover:scale-110`; + taste ← → | instant |
+| FAQ | acordeon `max-h-0 ↔ max-h-96`, bordura devine `primary`, plus ↔ minus | 300 ms |
+| Prețuri | `hover:border-primary/50 hover:shadow-md` | 150 ms |
+| Statistici | **în șablon sunt statice**; animate 0 → valoare în D DENT (cerință explicită) | 2 s, `cubic-bezier(.16,1,.3,1)` |
+| Testimoniale | **în șablon sunt grilă statică** (nu slider) — reprodusă ca atare | — |
 
-## Sloturi imagini (placeholdere în `public/images`, SVG gri cu dimensiunea)
-hero-main 640×760 · hero-badge-avatar-1..3 80×80 · founder-signature 96×96 · about-1 600×720 ·
-about-2 420×500 · service-1..6 640×440 · team-1..3 600×720 · testimonial-1..4 96×96 ·
-booking 640×820 · blog-1..3 800×560 · cta-bg 1600×720.
-Toate folosesc `object-fit: cover`, razele de mai sus și overlay-urile descrise.
+Nu există animații de apariție la scroll pe secțiuni în șablon (verificat: niciun element ascuns înainte de scroll).
+
+## Sloturi imagini (placeholdere în `public/images`, aceleași nume ca în șablon, extensia `.svg`)
+| Fișier | Dimensiune | Raport afișat |
+|---|---|---|
+| `hero/home-marquee/01–04` | 600×500 | `clamp(280px,80vw,600px)` × `clamp(300px,56vw,500px)` |
+| `signature` | 400×200 | rotit −3° în spatele numelui |
+| `team/dr-james` | 600×800 | avatar 80px rotund + card echipă 3:4 |
+| `team/dr-emily`, `team/dr-sophia` | 600×800 | 3:4 |
+| `clinic/white-tablet-computer`, `clinic/checking-woman-teeth` | 800×600 | 4:3 |
+| `clinic/dental-tool` | 600×900 | coloana dreaptă din Despre (înălțimea coloanei) |
+| `clinic/video-thumbnail` | 1600×900 | 4:3 mobil, 16:9 desktop |
+| `testimonials/sarah, michael, emily, david` | 112×112 | rotund 56px |
+| `logos/wellix, nuvia, wellora, oralis, truvia, medora` | 120×40 | logo |
+| `comparisons/compare-before`, `compare-after` | 1600×900 | 1:1 mobil, 16:9 desktop |
+| `clinic/dentist-checking` | 800×900 | 300 / 400 px înălțime, pe desktop înălțimea formularului |
+| `blog/healthy-teeth, dental-implants, pediatric-dentistry` | 800×500 | 16:10 |
+| `clinic/faq-image` | 800×1000 | 400 px mobil, înălțimea coloanei pe desktop |
+
+## Diferențe rămase față de șablon (intenționate)
+- Textele în română sunt mai lungi: H1 hero are 3 rânduri în loc de 2 (+~190 px la 1440), titlul secțiunii de programare are 3 rânduri.
+- Formularul are bifă de confidențialitate obligatorie (cerință explicită) în loc de textul simplu.
+- Statisticile sunt animate (cerință explicită).
+- Logo-ul „Astra” nu e copiat; D DENT folosește iconița Tooth (Phosphor) + „D DENT” în Onest.
+- Butonul play deschide un modal cu slot pentru video (`SERVICES.video.url`, TODO).

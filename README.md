@@ -1,6 +1,7 @@
 # D DENT — site de prezentare (Next.js)
 
-Site one-page în limba română pentru clinica stomatologică **D DENT**.
+Site one-page în limba română pentru clinica stomatologică **D DENT**, care reproduce structura și aspectul
+șablonului de referință `astra-template-plum.vercel.app` (fără imaginile lui).
 Stack: **Next.js 15 (App Router) + TypeScript + Tailwind CSS 3 + Framer Motion**, export static.
 
 Previzualizare: https://claude.ai/artifact/W4WTwhyy8Z2KpC9waAK8L1#acasa
@@ -20,6 +21,7 @@ Unelte suplimentare:
 node scripts/placeholders.mjs                                    # regenerează imaginile placeholder
 node scripts/screenshots.mjs http://localhost:3000 docs/screenshots  # capturi 1440/1024/768/390 + erori consolă
 node scripts/build-artifact.mjs                                  # variantă cu căi relative (artifact/) pentru găzduire într-un subfolder
+python3 scripts/patch-ovo.py Ovo-Regular.ttf app/fonts/ddent-serif.woff2  # regenerează fontul titlurilor (fonttools + brotli)
 ```
 
 ## Structură
@@ -27,61 +29,67 @@ node scripts/build-artifact.mjs                                  # variantă cu 
 | Fișier | Conținut |
 |---|---|
 | `lib/content.ts` | **toate textele** + datele de contact (TODO) |
-| `tailwind.config.ts` | tokenii de design: culori, fonturi, raze, umbre, easing |
-| `app/layout.tsx` | fonturi Google (Plus Jakarta Sans + Inter), meta SEO |
-| `components/Navbar.tsx` | navbar sticky + meniu mobil |
-| `components/Sections1.tsx` | Hero, Bandă misiune, Despre noi (+ contoare), Servicii, Marquee |
-| `components/Sections2.tsx` | Echipă, Testimoniale (slider), Programare (formular) |
-| `components/Sections3.tsx` | Prețuri, Blog, FAQ, CTA, Footer |
-| `components/ui.tsx` | Reveal, RevealImage, Button, Counter, SectionHeading etc. |
-| `SPEC.md` | specificația de design (tipografie, culori, spațiere, animații) |
+| `tailwind.config.ts` | tokenii de design măsurați din șablon: culori, fonturi, raze, umbre, durate |
+| `app/layout.tsx` | fonturi: DDent Serif (Ovo + diacritice), Inter, Onest; meta SEO |
+| `app/fonts/` | fontul titlurilor (derivat din Ovo, licență OFL — vezi `OFL.txt`) |
+| `components/Header.tsx` | bara de sus, navbar sticky cu dropdown-uri, meniu mobil |
+| `components/Sections1.tsx` | Hero + carusel curbat + misiune, Despre noi (contoare), Servicii + video, Echipă |
+| `components/Sections2.tsx` | Testimoniale + logo-uri, slider înainte/după, Programare |
+| `components/Sections3.tsx` | Prețuri, Blog, FAQ, CTA, banda „Ne găsești și pe”, Footer |
+| `components/ui.tsx` | butoane, eyebrow, contor, marquee |
+| `SPEC.md` | măsurătorile din șablon (fonturi, culori, spațiere, animații, sloturi imagini) |
 | `docs/screenshots/` | capturi full-page la cele 4 lățimi |
+| `scripts/` | placeholdere, capturi, build artefact, patch font |
 
 Ancore: `#acasa`, `#despre`, `#servicii`, `#echipa`, `#testimoniale`, `#programare`, `#preturi`, `#blog`, `#faq`, `#contact`.
 
 ## Placeholdere imagini (`public/images`, SVG gri cu dimensiunea)
 
-Înlocuiește-le cu fotografii proprii păstrând **numele și proporțiile** (sau schimbă extensia în `lib/content.ts` / componente dacă folosești `.jpg`/`.webp`):
+Au aceleași nume și proporții ca sloturile din șablon. Înlocuiește-le cu fotografii proprii; dacă folosești
+`.jpg`/`.webp`, schimbă extensia în `lib/content.ts`.
 
 | Fișier | Dimensiune | Unde apare |
 |---|---|---|
-| `hero-main` | 640×760 | imaginea mare din hero |
-| `hero-badge-avatar-1..3` | 80×80 | avatarele din badge-ul „10K+ pacienți” |
-| `founder-signature` | 96×96 | portretul DR1 din banda de misiune |
-| `about-1`, `about-2` | 600×720, 420×500 | secțiunea Despre noi |
-| `service-1..6` | 640×440 | cardurile de servicii |
-| `team-1..3` | 600×720 | echipa (DR1, DR2, DR3) |
-| `testimonial-1..4` | 96×96 | avatare recenzii (DR4–DR7) |
-| `booking` | 640×820 | lângă formularul de programare (desktop) |
-| `blog-1..3` | 800×560 | articole blog |
-| `cta-bg` | 1600×720 | fundalul secțiunii CTA (overlay verde) |
+| `hero/home-marquee/01–04` | 600×500 | caruselul curbat din hero |
+| `signature` | 400×200 | semnătura fondatorului (în spatele numelui) |
+| `team/dr-james` | 600×800 | avatarul fondatorului + cardul DR2 |
+| `team/dr-emily`, `team/dr-sophia` | 600×800 | cardurile DR1 și DR3 |
+| `clinic/white-tablet-computer`, `clinic/checking-woman-teeth` | 800×600 | cele două imagini de sub misiune |
+| `clinic/dental-tool` | 600×900 | Despre noi |
+| `clinic/video-thumbnail` | 1600×900 | banda video „Grijă pentru tine, mereu” |
+| `testimonials/sarah, michael, emily, david` | 112×112 | avatarele DR4–DR7 |
+| `logos/wellix … medora` | 120×40 | banda de logo-uri parteneri |
+| `comparisons/compare-before`, `compare-after` | 1600×900 | slider înainte/după |
+| `clinic/dentist-checking` | 800×900 | lângă formularul de programare |
+| `blog/healthy-teeth, dental-implants, pediatric-dentistry` | 800×500 | articolele de blog |
+| `clinic/faq-image` | 800×1000 | lângă FAQ |
 
 ## TODO de completat
 
-Caută `TODO` în cod (`grep -rn TODO lib components`):
+Caută `TODO` în cod:
 
-- **Contact** (`lib/content.ts` → `CONTACT`): telefon (afișat + link `tel:`), email, adresă, link Google Maps.
-- **Social** (`SOCIAL`): linkurile reale Facebook / Instagram / TikTok / YouTube.
-- **Program** (`HOURS`): confirmă programul luni–vineri (sâmbătă 9–14 și duminică închis sunt deja setate).
+```bash
+grep -rn TODO lib components
+```
+
+- **Contact** (`lib/content.ts` → `CONTACT`): telefon (afișat + link `tel:`), email, adresă, program luni–vineri.
+- **Social** (`SOCIAL`): Facebook, Instagram, X/Twitter, LinkedIn; linkurile medicilor din cardurile echipei (`components/Sections1.tsx`).
 - **Nume medici**: DR1, DR2, DR3 sunt nume de test.
 - **Testimoniale**: DR4–DR7 și textele sunt de test — înlocuiește cu recenzii reale, cu acordul pacienților.
-- **Formular programare** (`components/Sections2.tsx`): momentan doar afișează mesajul de confirmare; conectează-l la un backend / serviciu de email.
+- **Logo-uri parteneri**: 6 placeholdere în banda de sub testimoniale.
+- **Video**: linkul videoclipului de prezentare (`SERVICES.video.url`).
+- **Formular programare** (`components/Sections2.tsx`): momentan afișează doar confirmarea; conectează-l la un backend / serviciu de email.
 - **Newsletter** (`components/Sections3.tsx`): conectează la Mailchimp / Brevo etc.
-- **Pagini legale** (`FOOTER.legal`): Politica de confidențialitate, Termeni și condiții, Cookies.
-- **Prețuri / beneficii planuri, articole blog, răspunsuri FAQ**: texte propuse, verifică-le înainte de lansare.
+- **Pagini legale** (`FOOTER.legal`) și linkul „Politicii de confidențialitate” din formular.
+- **Prețuri, articole blog, răspunsuri FAQ** (adresă, parcare, program): traduse după șablon — verifică-le înainte de lansare.
 
 ## Verificare efectuată
 
-- Build de producție fără erori TypeScript/ESLint.
-- Capturi la 1440 / 1024 / 768 / 390 px: fără erori în consolă, fără scroll orizontal.
-- Lighthouse (local): Accesibilitate 100, Best Practices 100, SEO 100. FCP 0,8 s, TBT ~120 ms, CLS 0.
-  Scorul de Performanță nu a putut fi calculat în container: Chromium-ul headless de acolo nu raportează LCP stabil
-  (iar placeholderele gri sunt excluse din LCP de Chrome). Rulează Lighthouse din Chrome după ce pui fotografiile reale.
-- Acordeon FAQ, slider, formular și ancore testate și în varianta servită dintr-un subfolder.
-
-## Pași rămași: comparația cu șablonul
-
-Șablonul de referință `astra-template-plum.vercel.app` **nu a fost accesibil** din mediul de build (domeniu blocat de
-rețea). De aceea analiza pixel-cu-pixel (stiluri computate, diff vizual) **nu s-a făcut**: valorile din `SPEC.md` sunt
-cele implementate, nu cele măsurate. Când domeniul e permis, se rulează `scripts/screenshots.mjs` pe ambele URL-uri și se
-ajustează tokenii din `tailwind.config.ts` și textele din `lib/content.ts` (inclusiv cele 5 întrebări FAQ din șablon).
+- Șablonul a fost analizat cu Playwright la 1440 / 1024 / 768 / 390 px; poziția și înălțimea fiecărei secțiuni au fost comparate
+  cu cele ale site-ului (diferențe doar unde textul românesc e mai lung — vezi „Diferențe rămase” în `SPEC.md`).
+- Build de producție fără erori TypeScript/ESLint; fără erori în consolă și fără scroll orizontal la cele 4 lățimi.
+- Lighthouse (local): Accesibilitate 97, Best Practices 100, SEO 100. Singura observație: contrastul textelor mici
+  albastre `#155dfc` pe fundal gri `#e7ebef` — culori preluate exact din șablon.
+  Scorul de Performanță nu poate fi calculat în container (Chromium-ul headless nu raportează LCP stabil).
+- Testate automat: dropdown-uri, header la scroll, meniu mobil + derulare la ancore, contoare, acordeon FAQ,
+  slider înainte/după (mouse + tastatură), modal video (Escape), trimiterea formularului, toate ancorele interne.

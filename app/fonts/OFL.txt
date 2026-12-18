@@ -1,0 +1,5 @@
+DDent Serif (app/fonts/ddent-serif.woff2) este o versiune modificată a fontului Ovo,
+Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com), with Reserved Font Name "Ovo".
+Modificări: au fost adăugate glifele românești ă Ă ș Ș ț Ț (scripts/patch-ovo.py) și fontul a fost
+redenumit, conform cerinței pentru Reserved Font Name.
+Licență: SIL Open Font License, Version 1.1 — https://openfontlicense.org

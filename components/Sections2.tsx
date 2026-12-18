@@ -1,133 +1,97 @@
 'use client';
 
+import { CalendarBlankIcon, ChatTextIcon, ClockIcon, EnvelopeIcon, PhoneIcon, QuotesIcon, UserIcon } from '@phosphor-icons/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { BOOKING, SERVICES, TEAM, TESTIMONIALS } from '../lib/content';
-import { ArrowIcon, Button, EASE, Reveal, RevealImage, SectionHeading, Stars } from './ui';
+import { useCallback, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { BOOKING, COMPARISON, SERVICE_ITEMS, TESTIMONIALS } from '../lib/content';
+import { ArrowButton, btn, Eyebrow, H2, Marquee } from './ui';
 
-/* 6. ECHIPĂ */
-export function Team() {
+/* 7. TESTIMONIALE (grilă în două coloane decalate, ca în șablon) + bandă logo-uri */
+export function Testimonials() {
   return (
-    <section id="echipa" className="py-20 md:py-32">
-      <div className="mx-auto max-w-site px-5 md:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow={TEAM.eyebrow} title={TEAM.title} />
-          <Reveal><Button href="#echipa" variant="outline">{TEAM.cta}</Button></Reveal>
-        </div>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {TEAM.members.map((m, i) => (
-            <Reveal key={m.name} delay={i * 0.1} className="group">
-              <div className="relative overflow-hidden rounded-card">
-                <RevealImage src={m.image} alt={m.name} className="aspect-[600/720] rounded-card" imgClass="transition-transform duration-700 ease-smooth group-hover:scale-105" overlay />
-                <div className="absolute inset-x-4 bottom-4 flex translate-y-3 items-center justify-between rounded-2xl bg-white/95 p-4 opacity-95 backdrop-blur transition-all duration-500 ease-smooth group-hover:translate-y-0 group-hover:opacity-100">
-                  <div>
-                    <h3 className="font-heading text-[20px] font-bold text-ink">{m.name}</h3>
-                    <p className="text-[14px] text-body">{m.role}</p>
-                  </div>
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-primary text-white transition-transform duration-500 ease-smooth group-hover:rotate-45">
-                    <ArrowIcon className="h-4 w-4" />
-                  </span>
-                </div>
+    <section id="testimoniale" className="relative overflow-hidden bg-background-tertiary py-20 md:py-24 lg:py-32">
+      <div className="container mx-auto">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="order-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:order-1">
+            {TESTIMONIALS.columns.map((col, ci) => (
+              <div key={ci} className={`space-y-4 ${ci === 1 ? 'sm:mt-8' : ''}`}>
+                {col.map((t) => (
+                  <figure key={t.name} className="rounded-2xl bg-background p-8">
+                    <QuotesIcon size={32} weight="fill" className="text-primary" aria-hidden />
+                    <blockquote className="mt-8 line-clamp-4 font-heading text-2xl text-foreground">{t.text}</blockquote>
+                    <figcaption className="mt-8 flex items-center gap-3">
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full">
+                        <img className="absolute inset-0 h-full w-full object-cover" src={t.image} alt={t.name} loading="lazy" />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="truncate font-body text-base font-medium text-foreground">{t.name}</h3>
+                        <p className="truncate font-body text-sm text-foreground/60">{t.role}</p>
+                      </div>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
-            </Reveal>
-          ))}
+            ))}
+          </div>
+          <div className="order-1 space-y-6 lg:order-2">
+            <div className="space-y-4">
+              <Eyebrow>{TESTIMONIALS.eyebrow}</Eyebrow>
+              <h2 className={`max-w-xl ${H2}`}>{TESTIMONIALS.title}</h2>
+              <p className="max-w-md font-body text-base leading-relaxed text-foreground/70">{TESTIMONIALS.text}</p>
+            </div>
+            <ArrowButton href="#testimoniale">{TESTIMONIALS.cta}</ArrowButton>
+          </div>
+        </div>
+        <div className="mt-16 md:mt-20 lg:mt-24">
+          <p className="mb-12 text-center font-body text-base text-foreground">{TESTIMONIALS.trusted}</p>
+          <Marquee animation="animate-marquee-logos" pauseOnHover gradient={{ color: '#E2E8F0', width: 200 }}>
+            {TESTIMONIALS.logos.map((l) => (
+              <div key={l.src} className="group mx-8 flex items-center justify-center sm:mx-12">
+                <img className="opacity-50 transition-all duration-300 hover:opacity-100" src={l.src} alt={l.alt} width={120} height={40} />
+              </div>
+            ))}
+          </Marquee>
         </div>
       </div>
     </section>
   );
 }
 
-/* 7. TESTIMONIALE — slider nativ (scroll-snap) cu butoane, săgeți tastatură și autoplay */
-export function Testimonials() {
-  const track = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const n = TESTIMONIALS.items.length;
-
-  const go = useCallback((i: number) => {
-    const el = track.current; if (!el) return;
-    const target = ((i % n) + n) % n;
-    const card = el.children[target] as HTMLElement | undefined;
-    if (card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' });
-  }, [n]);
-
-  useEffect(() => {
-    const el = track.current; if (!el) return;
-    const onScroll = () => {
-      const kids = Array.from(el.children) as HTMLElement[];
-      let best = 0, dist = Infinity;
-      kids.forEach((k, i) => { const d = Math.abs(k.offsetLeft - el.offsetLeft - el.scrollLeft); if (d < dist) { dist = d; best = i; } });
-      setIndex(best);
-    };
-    el.addEventListener('scroll', onScroll, { passive: true });
-    return () => el.removeEventListener('scroll', onScroll);
+/* Slider înainte / după (prezent în șablon între testimoniale și programare) */
+export function Comparison() {
+  const [pos, setPos] = useState(50);
+  const ref = useRef<HTMLDivElement>(null);
+  const dragging = useRef(false);
+  const move = useCallback((clientX: number) => {
+    const r = ref.current?.getBoundingClientRect(); if (!r) return;
+    setPos(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)));
   }, []);
-
-  useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => {
-      const el = track.current; if (!el) return;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-      go(atEnd ? 0 : index + 1);
-    }, 5000);
-    return () => clearInterval(t);
-  }, [index, paused, go]);
-
   return (
-    <section id="testimoniale" className="overflow-hidden bg-surface py-20 md:py-32">
-      <div className="mx-auto max-w-site px-5 md:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow={TESTIMONIALS.eyebrow} title={TESTIMONIALS.title} />
-          <Reveal className="flex gap-3">
-            {[{ d: -1, l: 'Recenzia anterioară' }, { d: 1, l: 'Recenzia următoare' }].map(({ d, l }) => (
-              <button key={d} onClick={() => go(index + d)} aria-label={l}
-                className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 bg-white text-ink transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white">
-                <ArrowIcon className={`h-5 w-5 ${d < 0 ? '-rotate-[135deg]' : 'rotate-45'}`} />
-              </button>
-            ))}
-          </Reveal>
-        </div>
-
-        <Reveal className="mt-14">
-          <div
-            ref={track}
-            tabIndex={0}
-            role="region"
-            aria-label="Recenzii pacienți"
-            onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); } }}
-            onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
-            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-4 outline-none md:mx-0 md:px-0"
-          >
-            {TESTIMONIALS.items.map((t) => (
-              <figure key={t.name} className="flex w-[86%] min-w-0 shrink-0 snap-start flex-col rounded-card bg-white p-8 shadow-soft transition-shadow duration-500 hover:shadow-card sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
-                <div className="flex items-center justify-between">
-                  <Stars />
-                  <svg viewBox="0 0 32 32" className="h-9 w-9 text-primary/20" fill="currentColor" aria-hidden><path d="M9.3 24c-2.6 0-4.6-2.1-4.6-5 0-5 3.7-9.6 8.4-11l1 1.8c-2.9 1.2-4.6 3.5-4.8 5.7 2.4 0 4.3 1.9 4.3 4.3S11.7 24 9.3 24Zm13.3 0c-2.6 0-4.6-2.1-4.6-5 0-5 3.7-9.6 8.4-11l1 1.8c-2.9 1.2-4.6 3.5-4.8 5.7 2.4 0 4.3 1.9 4.3 4.3S25 24 22.6 24Z" /></svg>
-                </div>
-                <blockquote className="mt-6 flex-1 text-[17px] leading-[1.7] text-ink">„{t.text}”</blockquote>
-                <figcaption className="mt-8 flex items-center gap-4 border-t border-line pt-6">
-                  <img src={t.image} alt={t.name} className="h-12 w-12 rounded-full object-cover" loading="lazy" />
-                  <div>
-                    <span className="block font-heading text-[17px] font-bold text-ink">{t.name}</span>
-                    <span className="text-[14px] text-body">{t.role}</span>
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
+    <section className="relative w-full bg-background-tertiary" aria-label="Rezultate înainte și după tratament">
+      <div className="container mx-auto">
+        <div
+          ref={ref}
+          className="relative aspect-square w-full cursor-col-resize select-none overflow-hidden rounded-2xl touch-pan-y md:aspect-video"
+          onPointerDown={(e) => { dragging.current = true; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); move(e.clientX); }}
+          onPointerMove={(e) => { if (dragging.current || e.pointerType === 'mouse') move(e.clientX); }}
+          onPointerUp={() => { dragging.current = false; }}
+          onPointerCancel={() => { dragging.current = false; }}
+        >
+          <div className="absolute inset-0">
+            <img className="absolute inset-0 h-full w-full object-cover" src={COMPARISON.after.src} alt={COMPARISON.after.alt} draggable={false} loading="lazy" />
           </div>
-        </Reveal>
-
-        <div className="mt-8 flex flex-col items-center justify-between gap-6 sm:flex-row">
-          <div className="flex gap-1" role="tablist" aria-label="Alege recenzia">
-            {TESTIMONIALS.items.map((t, i) => (
-              <button key={t.name} role="tab" aria-selected={i === index} aria-label={`Recenzia ${i + 1}`} onClick={() => go(i)}
-                className="group/dot grid h-6 min-w-6 place-items-center px-1">
-                <span className={`block h-2 rounded-full transition-all duration-500 ease-smooth ${i === index ? 'w-8 bg-primary' : 'w-2 bg-ink/20 group-hover/dot:bg-ink/40'}`} />
-              </button>
-            ))}
+          <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+            <img className="absolute inset-0 h-full w-full object-cover" src={COMPARISON.before.src} alt={COMPARISON.before.alt} draggable={false} loading="lazy" style={{ filter: 'sepia(0.4) saturate(1.5) hue-rotate(-10deg)' }} />
           </div>
-          <Button href="#testimoniale" variant="outline">{TESTIMONIALS.cta}</Button>
+          <div className="absolute bottom-0 top-0 w-0.5 bg-white shadow-xl transition-opacity" style={{ left: `${pos}%` }}>
+            <div
+              role="slider" tabIndex={0} aria-label="Compară înainte și după" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pos)}
+              onKeyDown={(e) => { if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 5)); if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5)); }}
+              className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-2xl transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <div className="flex gap-1.5"><div className="h-5 w-0.5 rounded-full bg-primary" /><div className="h-5 w-0.5 rounded-full bg-primary" /></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -135,7 +99,22 @@ export function Testimonials() {
 }
 
 /* 8. PROGRAMARE */
-const field = 'w-full rounded-2xl border border-line bg-white px-5 py-4 text-[16px] text-ink outline-none transition-all duration-300 placeholder:text-body/60 focus:border-primary focus:ring-4 focus:ring-primary/10';
+const input = 'w-full py-3 rounded-lg bg-foreground/5 border border-foreground/10 text-foreground placeholder:text-foreground/40 font-body text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-fast';
+
+function Field({ id, label, icon, optional, children, top }: { id: string; label: string; icon?: ReactNode; optional?: boolean; children: ReactNode; top?: boolean }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block font-body text-xs uppercase text-foreground">
+        {label}
+        {optional ? <span className="text-foreground/50"> {BOOKING.labels.optional}</span> : <span className="ml-0.5 text-primary">*</span>}
+      </label>
+      <div className="relative">
+        {icon && <span className={`pointer-events-none absolute left-3 text-foreground/40 ${top ? 'top-3' : 'top-1/2 -translate-y-1/2'}`}>{icon}</span>}
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export function Booking() {
   const [sent, setSent] = useState(false);
@@ -147,68 +126,72 @@ export function Booking() {
   };
   const today = new Date();
   const min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const L = BOOKING.labels, P = BOOKING.placeholders;
 
   return (
-    <section id="programare" className="py-20 md:py-32">
-      <div className="mx-auto grid grid-cols-1 max-w-site items-stretch gap-12 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div className="flex flex-col">
-          <SectionHeading eyebrow={BOOKING.eyebrow} title={BOOKING.title} />
-          <Reveal delay={0.1}><p className="mt-5 max-w-[460px] text-[17px] leading-[1.7] text-body">{BOOKING.text}</p></Reveal>
-          <RevealImage src="images/booking.svg" alt="Recepția clinicii D DENT" className="mt-10 hidden aspect-[640/820] flex-1 rounded-xl2 lg:block" />
+    <section id="programare" className="relative overflow-hidden bg-background-tertiary py-20 md:py-24 lg:py-32">
+      <div className="container mx-auto">
+        <div className="mb-12 flex flex-col justify-between gap-4 lg:mb-16 lg:flex-row lg:items-end">
+          <div>
+            <Eyebrow>{BOOKING.eyebrow}</Eyebrow>
+            <h2 className={`mt-4 max-w-md ${H2}`}>{BOOKING.title}</h2>
+          </div>
+          <p className="max-w-md font-body text-base leading-relaxed text-foreground/70">{BOOKING.text}</p>
         </div>
-        <Reveal delay={0.1} className="rounded-xl2 bg-surface p-6 sm:p-10">
-          <form onSubmit={onSubmit} className="grid gap-grid-cols-1 5 sm:grid-cols-2" aria-label="Formular de programare">
-            <label className="sm:col-span-2">
-              <span className="mb-2 block text-[14px] font-semibold text-ink">Nume complet *</span>
-              <input id="b-name" name="name" required autoComplete="name" placeholder="Numele tău" className={field} />
-            </label>
-            <label>
-              <span className="mb-2 block text-[14px] font-semibold text-ink">Telefon *</span>
-              <input id="b-phone" name="phone" type="tel" required autoComplete="tel" placeholder="07xx xxx xxx" className={field} />
-            </label>
-            <label>
-              <span className="mb-2 block text-[14px] font-semibold text-ink">Email *</span>
-              <input id="b-email" name="email" type="email" required autoComplete="email" placeholder="nume@exemplu.ro" className={field} />
-            </label>
-            <label className="sm:col-span-2">
-              <span className="mb-2 block text-[14px] font-semibold text-ink">Serviciu *</span>
-              <select id="b-service" name="service" required defaultValue="" className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230B2530%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:20px] bg-[right_18px_center] bg-no-repeat pr-12`}>
-                <option value="" disabled>Alege serviciul</option>
-                {SERVICES.items.map((s) => <option key={s.title}>{s.title}</option>)}
-              </select>
-            </label>
-            <label>
-              <span className="mb-2 block text-[14px] font-semibold text-ink">Data *</span>
-              <input id="b-date" name="date" type="date" required min={min} className={field} />
-            </label>
-            <label>
-              <span className="mb-2 block text-[14px] font-semibold text-ink">Ora *</span>
-              <select id="b-time" name="time" required defaultValue="" className={`${field} appearance-none`}>
-                <option value="" disabled>Alege ora</option>
-                {BOOKING.times.map((t) => <option key={t}>{t}</option>)}
-              </select>
-            </label>
-            <label className="sm:col-span-2">
-              <span className="mb-2 block text-[14px] font-semibold text-ink">Note</span>
-              <textarea id="b-notes" name="notes" rows={4} placeholder="Spune-ne pe scurt ce te deranjează sau orice detaliu util" className={`${field} resize-none`} />
-            </label>
-            <label className="flex cursor-pointer items-start gap-3 sm:col-span-2">
-              <input id="b-privacy" name="privacy" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-primary" />
-              <span className="text-[14px] leading-[1.6] text-body">{BOOKING.privacy}</span>
-            </label>
-            <div className="sm:col-span-2">
-              <Button type="submit" className="w-full justify-between sm:w-auto">{BOOKING.submit}</Button>
+        <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-0">
+          <div className="relative z-10 order-2 mx-4 -mt-16 flex items-center sm:mx-6 sm:-mt-24 lg:order-1 lg:-mr-12 lg:mx-0 lg:mt-0 lg:py-8">
+            <div className="w-full rounded-2xl border border-foreground/5 bg-background p-6 sm:p-8 lg:p-10">
+              <form className="space-y-5" onSubmit={onSubmit} aria-label="Formular de programare">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field id="name" label={L.name} icon={<UserIcon size={16} aria-hidden />}>
+                    <input className={`${input} pl-10 pr-4`} type="text" placeholder={P.name} id="name" name="name" required autoComplete="name" />
+                  </Field>
+                  <Field id="phone" label={L.phone} icon={<PhoneIcon size={16} aria-hidden />}>
+                    <input className={`${input} pl-10 pr-4`} type="tel" placeholder={P.phone} id="phone" name="phone" required autoComplete="tel" />
+                  </Field>
+                </div>
+                <Field id="email" label={L.email} icon={<EnvelopeIcon size={16} aria-hidden />}>
+                  <input className={`${input} pl-10 pr-4`} type="email" placeholder={P.email} id="email" name="email" required autoComplete="email" />
+                </Field>
+                <Field id="service" label={L.service}>
+                  <select className={`${input} cursor-pointer appearance-none px-4`} id="service" name="service" required defaultValue="">
+                    <option value="" disabled>{P.service}</option>
+                    {SERVICE_ITEMS.map((s) => <option key={s.title}>{s.title}</option>)}
+                  </select>
+                </Field>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field id="date" label={L.date} icon={<CalendarBlankIcon size={16} aria-hidden />}>
+                    <input className={`${input} pl-10 pr-4`} type="date" id="date" name="date" required min={min} />
+                  </Field>
+                  <Field id="time" label={L.time} icon={<ClockIcon size={16} aria-hidden />}>
+                    <select className={`${input} cursor-pointer appearance-none pl-10 pr-4`} id="time" name="time" required defaultValue="">
+                      <option value="" disabled>{P.time}</option>
+                      {BOOKING.times.map((t) => <option key={t}>{t}</option>)}
+                    </select>
+                  </Field>
+                </div>
+                <Field id="notes" label={L.notes} optional top icon={<ChatTextIcon size={16} aria-hidden />}>
+                  <textarea className={`${input} resize-none pl-10 pr-4`} id="notes" name="notes" rows={3} placeholder={P.notes} />
+                </Field>
+                <button className={btn('primary', 'w-full')} type="submit">{BOOKING.submit}</button>
+                <label htmlFor="privacy" className="flex cursor-pointer items-center justify-center gap-2 text-center font-body text-xs text-foreground/50">
+                  <input id="privacy" name="privacy" type="checkbox" required className="h-4 w-4 shrink-0 cursor-pointer accent-primary" />
+                  <span>{BOOKING.privacyBefore} <a className="underline hover:text-primary" href="#">{BOOKING.privacyLink}</a></span>
+                </label>
+                <AnimatePresence>
+                  {sent && (
+                    <motion.p role="status" className="rounded-lg bg-primary/10 p-4 text-center font-body text-sm text-primary-dark" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                      {BOOKING.success}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </form>
             </div>
-            <AnimatePresence>
-              {sent && (
-                <motion.p role="status" className="rounded-2xl bg-primary-light p-4 text-[15px] font-medium text-primary-dark sm:col-span-2"
-                  initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ ease: EASE }}>
-                  {BOOKING.success}
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </form>
-        </Reveal>
+          </div>
+          <div className="relative order-1 h-[300px] overflow-hidden rounded-2xl sm:h-[400px] lg:order-2 lg:-my-2 lg:h-auto">
+            <img className="absolute inset-0 h-full w-full object-cover" src={BOOKING.image.src} alt={BOOKING.image.alt} loading="lazy" />
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -4,59 +4,79 @@
 export const BRAND = 'D DENT';
 
 export const CONTACT = {
-  phoneDisplay: '+40 700 000 000', // TODO: numărul real de telefon (afișat)
-  phoneHref: 'tel:+40700000000', // TODO: numărul real de telefon (link)
+  phoneDisplay: '(021) 000 0000', // TODO: numărul real de telefon (afișat)
+  phoneHref: 'tel:+40210000000', // TODO: numărul real de telefon (link)
   email: 'contact@ddent.ro', // TODO: adresa reală de email
-  address: 'Str. Exemplu nr. 1, București', // TODO: adresa reală a clinicii
-  mapUrl: 'https://maps.google.com', // TODO: link Google Maps către clinică
+  addressLine1: 'Strada Exemplu nr. 1', // TODO: adresa reală a clinicii (rândul 1)
+  addressLine2: 'București, 010101', // TODO: oraș și cod poștal
+  weekdayHours: 'Luni – Vineri: 9:00 – 18:00', // TODO: confirmă programul din timpul săptămânii
 };
 
-export const SOCIAL = [
-  { label: 'Facebook', href: 'https://facebook.com' }, // TODO: pagina reală de Facebook
-  { label: 'Instagram', href: 'https://instagram.com' }, // TODO: contul real de Instagram
-  { label: 'TikTok', href: 'https://tiktok.com' }, // TODO: contul real de TikTok
-  { label: 'YouTube', href: 'https://youtube.com' }, // TODO: canalul real de YouTube
-];
+export const SOCIAL = {
+  facebook: 'https://facebook.com', // TODO: pagina reală de Facebook
+  instagram: 'https://instagram.com', // TODO: contul real de Instagram
+  twitter: 'https://x.com', // TODO: contul real de X / Twitter
+  linkedin: 'https://linkedin.com', // TODO: pagina reală de LinkedIn
+};
 
-export const HOURS = [
-  { day: 'Luni – Vineri', time: '9:00 – 19:00' }, // TODO: confirmă programul din timpul săptămânii
-  { day: 'Sâmbătă', time: '9:00 – 14:00' },
-  { day: 'Duminică', time: 'Închis' },
-];
+export const HOURS = [CONTACT.weekdayHours, 'Sâmbătă: 9:00 – 14:00', 'Duminică: Închis'];
 
-export const NAV = [
-  { label: 'Acasă', href: '#acasa' },
-  { label: 'Despre noi', href: '#despre' },
-  { label: 'Servicii', href: '#servicii' },
-  { label: 'Echipă', href: '#echipa' },
-  { label: 'Prețuri', href: '#preturi' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'Contact', href: '#contact' },
-];
+export const SERVICE_ITEMS = [
+  { title: 'Stomatologie estetică', icon: 'sparkle', text: 'Transformă-ți zâmbetul cu fațete, bonding și reabilitări estetice create special pentru tine.' },
+  { title: 'Implanturi dentare', icon: 'kit', text: 'Soluție permanentă de înlocuire a dinților, care arată, se simte și funcționează ca dinții naturali.' },
+  { title: 'Urgențe stomatologice', icon: 'kit', text: 'Ajutor rapid în urgențe dentare: dureri puternice, dinți fracturați și alte probleme urgente.' },
+  { title: 'Ortodonție', icon: 'smiley', text: 'Îndreaptă-ți dinții cu aparate dentare moderne sau alignere transparente, pentru un zâmbet perfect și sănătos.' },
+  { title: 'Prevenție', icon: 'shield', text: 'Igienizări, controale și screeninguri regulate care îți păstrează zâmbetul sănătos și previn problemele viitoare.' },
+  { title: 'Albire dentară', icon: 'sun', text: 'Tratamente profesionale de albire pentru un zâmbet mai luminos și mai încrezător, într-o singură vizită.' },
+] as const;
+
+export const NAV = {
+  links: [
+    { label: 'Acasă', href: '#acasa' },
+    { label: 'Despre noi', href: '#despre' },
+  ],
+  services: { label: 'Servicii', items: [{ label: 'Toate serviciile', href: '#servicii' }, ...SERVICE_ITEMS.map((s) => ({ label: s.title, href: '#servicii' }))] },
+  pages: {
+    label: 'Pagini',
+    items: [
+      { label: 'Echipă', href: '#echipa' },
+      { label: 'Testimoniale', href: '#testimoniale' },
+      { label: 'Prețuri', href: '#preturi' },
+      { label: 'Blog', href: '#blog' },
+      { label: 'Întrebări frecvente', href: '#faq' },
+    ],
+  },
+  contact: { label: 'Contact', href: '#contact' },
+  cta: 'Programează-te',
+};
 
 export const HERO = {
   eyebrow: 'EXCELENȚĂ ÎN STOMATOLOGIE DIN 2010',
   title: 'Zâmbete sănătoase, încredere deplină',
-  subtitle:
-    'La D DENT îmbinăm tehnologia modernă cu o abordare blândă și profesionistă, pentru ca fiecare vizită să fie confortabilă, iar zâmbetul tău să rămână sănătos pe viață.',
+  subtitle: 'Oferim îngrijire stomatologică modernă, blândă și profesionistă, gândită să îți păstreze zâmbetul luminos și sănătos.',
   primary: 'Programează-te',
-  badge: '10K+ pacienți mulțumiți',
+  images: [1, 2, 3, 4].map((n) => ({ src: `images/hero/home-marquee/0${n}.svg`, alt: `Clinica D DENT ${n}` })),
 };
 
 export const MISSION = {
   eyebrow: 'AVEM GRIJĂ DE FIECARE ZÂMBET',
-  text:
-    'Credem că fiecare vizită la dentist trebuie să fie o experiență confortabilă, modernă și fără stres. De aceea am construit o clinică în care tehnologia de ultimă generație întâlnește grija autentică pentru fiecare pacient.',
+  text: 'Misiunea noastră este să facem îngrijirea dentară confortabilă, modernă și fără stres — ca să te simți încrezător de fiecare dată când zâmbești.',
   name: 'DR1',
   role: 'Fondator D DENT',
+  avatar: 'images/team/dr-james.svg',
+  signature: 'images/signature.svg',
+  images: [
+    { src: 'images/clinic/white-tablet-computer.svg', alt: 'Medic care arată o radiografie dentară pe tabletă' },
+    { src: 'images/clinic/checking-woman-teeth.svg', alt: 'Medic care examinează dinții unei paciente' },
+  ],
 };
 
 export const ABOUT = {
   eyebrow: 'DESPRE NOI',
   title: 'Sănătatea ta, prioritatea noastră',
   paragraphs: [
-    'De peste 15 ani, echipa D DENT oferă îngrijire stomatologică completă pentru întreaga familie, de la controale de rutină până la tratamente complexe de reabilitare orală.',
-    'Ascultăm, explicăm fiecare pas și construim împreună cu tine un plan de tratament adaptat nevoilor, ritmului și bugetului tău.',
+    'Credem că oricine merită acces la îngrijire de calitate, care se potrivește firesc stilului său de viață. De aceea îmbinăm tehnologia modernă cu o abordare plină de grijă, pentru servicii medicale mereu la îndemână.',
+    'Cu ani de experiență și o echipă de profesioniști dedicați, oferim sprijin complet — de la prevenție la tratamente de specialitate — pentru ca tu și familia ta să fiți sănătoși, fericiți și încrezători.',
   ],
   points: [
     'Acces la îngrijire oricând',
@@ -72,80 +92,105 @@ export const ABOUT = {
     { value: 10, suffix: 'K+', label: 'Pacienți mulțumiți' },
     { value: 98, suffix: '%', label: 'Rată de satisfacție' },
   ],
+  image: { src: 'images/clinic/dental-tool.svg', alt: 'Medic stomatolog care ține un instrument dentar' },
 };
 
 export const SERVICES = {
   eyebrow: 'SERVICIILE NOASTRE',
   title: 'Îngrijire completă pentru un zâmbet mai sănătos',
-  items: [
-    { title: 'Stomatologie estetică', text: 'Fațete, conturare și reabilitări estetice care îți redau un zâmbet armonios și natural.', image: 'images/service-1.svg' },
-    { title: 'Implanturi dentare', text: 'Soluții durabile și sigure pentru înlocuirea dinților lipsă, cu aspect și funcție naturale.', image: 'images/service-2.svg' },
-    { title: 'Urgențe stomatologice', text: 'Intervenții rapide pentru dureri, fracturi sau infecții, atunci când ai cea mai mare nevoie.', image: 'images/service-3.svg' },
-    { title: 'Ortodonție', text: 'Aparate dentare clasice și alignere transparente pentru dinți aliniați și o mușcătură corectă.', image: 'images/service-4.svg' },
-    { title: 'Prevenție', text: 'Controale periodice, igienizări profesionale și sfaturi personalizate pentru dinți sănătoși.', image: 'images/service-5.svg' },
-    { title: 'Albire dentară', text: 'Tratamente de albire sigure și eficiente, realizate în cabinet sau acasă, sub supraveghere.', image: 'images/service-6.svg' },
-  ],
   cta: 'Află mai multe',
+  items: SERVICE_ITEMS,
+  link: 'Află mai multe',
+  video: {
+    title: 'Grijă pentru tine, mereu',
+    image: 'images/clinic/video-thumbnail.svg',
+    alt: 'Medic stomatolog lângă un pacient',
+    url: '', // TODO: adaugă linkul videoclipului de prezentare (ex. YouTube embed)
+  },
 };
-
-export const MARQUEE = 'Grijă pentru tine, mereu';
 
 export const TEAM = {
   eyebrow: 'ECHIPA NOASTRĂ',
   title: 'Experții din spatele zâmbetului tău',
   cta: 'Vezi toți membrii',
   members: [
-    { name: 'DR1', role: 'Medic primar', image: 'images/team-1.svg' },
-    { name: 'DR2', role: 'Fondator și medic', image: 'images/team-2.svg' },
-    { name: 'DR3', role: 'Specialist în ortodonție', image: 'images/team-3.svg' },
+    { name: 'DR1', role: 'Medic primar', image: 'images/team/dr-emily.svg' },
+    { name: 'DR2', role: 'Fondator și medic', image: 'images/team/dr-james.svg' },
+    { name: 'DR3', role: 'Specialist în ortodonție', image: 'images/team/dr-sophia.svg' },
   ],
 };
 
-// Nume de test (DR4–DR7) — TODO: înlocuiește cu recenzii reale, cu acordul pacienților.
+// Nume și texte de test (DR4–DR7) — TODO: înlocuiește cu recenzii reale, cu acordul pacienților.
 export const TESTIMONIALS = {
   eyebrow: 'TESTIMONIALE',
   title: 'Zâmbete care vorbesc de la sine',
+  text: 'Fiecare zâmbet pe care îl redăm spune o poveste despre încredere, confort și rezultate durabile — reflexia grijii, dedicării și atenției pe care le oferim fiecărui pacient care ne trece pragul.',
   cta: 'Citește mai multe recenzii',
-  items: [
-    { name: 'DR4', role: 'Pacient', image: 'images/testimonial-1.svg', text: 'Text de test pentru recenzie. Înlocuiește-l cu o recenzie reală a unui pacient D DENT.' },
-    { name: 'DR5', role: 'Pacient', image: 'images/testimonial-2.svg', text: 'Text de test pentru recenzie. Înlocuiește-l cu o recenzie reală a unui pacient D DENT.' },
-    { name: 'DR6', role: 'Pacient', image: 'images/testimonial-3.svg', text: 'Text de test pentru recenzie. Înlocuiește-l cu o recenzie reală a unui pacient D DENT.' },
-    { name: 'DR7', role: 'Pacient', image: 'images/testimonial-4.svg', text: 'Text de test pentru recenzie. Înlocuiește-l cu o recenzie reală a unui pacient D DENT.' },
+  columns: [
+    [
+      { name: 'DR4', role: 'Pacient', image: 'images/testimonials/sarah.svg', text: 'Text de test pentru recenzie. Înlocuiește-l cu o recenzie reală a unui pacient D DENT, scrisă cu acordul acestuia.' },
+      { name: 'DR5', role: 'Pacient', image: 'images/testimonials/michael.svg', text: 'Text de test pentru recenzie. Înlocuiește-l cu o recenzie reală a unui pacient D DENT, scrisă cu acordul acestuia.' },
+    ],
+    [
+      { name: 'DR6', role: 'Pacient', image: 'images/testimonials/emily.svg', text: 'Text de test pentru recenzie. Înlocuiește-l cu o recenzie reală a unui pacient D DENT, scrisă cu acordul acestuia.' },
+      { name: 'DR7', role: 'Pacient', image: 'images/testimonials/david.svg', text: 'Text de test pentru recenzie. Înlocuiește-l cu o recenzie reală a unui pacient D DENT, scrisă cu acordul acestuia.' },
+    ],
   ],
+  trusted: 'Pacienți și familii din toată comunitatea au încredere în noi',
+  // TODO: înlocuiește cu logo-urile partenerilor reali (asigurători, laboratoare etc.)
+  logos: ['wellix', 'nuvia', 'wellora', 'oralis', 'truvia', 'medora'].map((n, i) => ({ src: `images/logos/${n}.svg`, alt: `Partener ${i + 1}` })),
+};
+
+export const COMPARISON = {
+  before: { src: 'images/comparisons/compare-before.svg', alt: 'Înainte de tratamentul dentar' },
+  after: { src: 'images/comparisons/compare-after.svg', alt: 'După tratamentul dentar' },
 };
 
 export const BOOKING = {
   eyebrow: 'PROGRAMEAZĂ-TE',
   title: 'Zâmbete sănătoase încep aici',
-  text: 'Completează formularul, iar echipa noastră te va contacta pentru confirmarea programării.',
+  text: 'Programează-te în doar câteva clicuri. Echipa noastră este pregătită să îți ofere îngrijire personalizată, care îți menține dinții și gingiile în formă maximă.',
+  image: { src: 'images/clinic/dentist-checking.svg', alt: 'Medic stomatolog care examinează o pacientă' },
+  labels: { name: 'Nume complet', phone: 'Telefon', email: 'Adresă de email', service: 'Serviciu', date: 'Data preferată', time: 'Ora preferată', notes: 'Note suplimentare', optional: '(opțional)' },
+  placeholders: { name: 'Ion Popescu', phone: '07xx xxx xxx', email: 'ion@exemplu.ro', service: 'Alege un serviciu', time: 'Alege ora', notes: 'Orice nelămurire sau cerință specifică...' },
   times: ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
-  privacy: 'Sunt de acord cu prelucrarea datelor personale conform Politicii de confidențialitate.',
-  submit: 'Trimite programarea',
+  submit: 'Programează-te',
+  privacyBefore: 'Sunt de acord cu prelucrarea datelor conform',
+  privacyLink: 'Politicii de confidențialitate',
   success: 'Mulțumim! Am primit cererea ta și te vom contacta în curând pentru confirmare.',
 };
 
 export const PRICING = {
   eyebrow: 'PLANURI DE PREȚ',
   title: 'Pachete simple, fără costuri ascunse',
+  per: '/ lună',
+  currency: 'lei',
+  included: 'Ce include',
+  cta: 'Începe acum',
+  terms: '*Se aplică termeni și condiții',
   plans: [
     {
-      name: 'Plan de bază', price: '199', featured: false,
-      desc: 'Îngrijirea esențială pentru un zâmbet sănătos.',
-      features: ['2 controale pe an', '1 igienizare profesională pe an', 'Radiografie digitală', 'Consultanță de igienă orală', '10% reducere la tratamente'],
+      name: 'Plan de bază', desc: 'Îngrijire esențială pentru o persoană', price: '199', featured: false,
+      features: [
+        { t: '2 igienizări pe an', ok: true }, { t: 'Radiografii anuale', ok: true }, { t: 'Consultații de bază', ok: true },
+        { t: '10% reducere la tratamente', ok: true }, { t: 'Vizite de urgență', ok: false }, { t: 'Proceduri estetice', ok: false },
+      ],
     },
     {
-      name: 'Plan familie', price: '499', featured: true,
-      desc: 'Protecție completă pentru toți membrii familiei.',
-      features: ['Până la 4 membri ai familiei', '2 controale pe an / membru', '2 igienizări pe an / membru', 'Sigilări pentru copii', '15% reducere la tratamente'],
+      name: 'Plan familie', desc: 'Acoperire completă pentru toată familia', price: '499', featured: true,
+      features: [
+        { t: '4 igienizări pe an', ok: true }, { t: 'Radiografii anuale', ok: true }, { t: 'Consultații complete', ok: true },
+        { t: '20% reducere la tratamente', ok: true }, { t: 'Vizite de urgență', ok: true }, { t: 'Proceduri estetice', ok: false },
+      ],
     },
     {
-      name: 'Plan premium', price: '899', featured: false,
-      desc: 'Experiența completă, cu prioritate și beneficii extinse.',
-      features: ['Controale nelimitate', 'Igienizări trimestriale', 'Albire dentară anuală', 'Programări prioritare', '20% reducere la tratamente'],
+      name: 'Premium', desc: 'Acces complet la toate serviciile stomatologice', price: '899', featured: false,
+      features: [
+        { t: 'Igienizări nelimitate', ok: true }, { t: 'Imagistică diagnostică completă', ok: true }, { t: 'Consultații complete', ok: true },
+        { t: '30% reducere la tratamente', ok: true }, { t: 'Vizite de urgență prioritare', ok: true }, { t: 'Proceduri estetice incluse', ok: true },
+      ],
     },
   ],
-  terms: 'Se aplică termeni și condiții',
-  cta: 'Alege planul',
   custom: 'Ai nevoie de un plan personalizat?',
   customLink: 'Contactează-ne',
 };
@@ -155,45 +200,54 @@ export const BLOG = {
   title: 'Informații, povești și noutăți',
   cta: 'Vezi toate articolele',
   posts: [
-    { title: '5 obiceiuri simple pentru dinți sănătoși', date: '12 noiembrie 2026', read: '4 min de citit', excerpt: 'Câteva gesturi zilnice pot face o diferență uriașă pentru sănătatea ta orală pe termen lung.', image: 'images/blog-1.svg' },
-    { title: 'Implant sau punte dentară: ce alegi?', date: '28 octombrie 2026', read: '6 min de citit', excerpt: 'Comparăm cele două soluții de înlocuire a dinților lipsă, cu avantajele și limitele fiecăreia.', image: 'images/blog-2.svg' },
-    { title: 'Prima vizită a copilului la dentist', date: '9 octombrie 2026', read: '5 min de citit', excerpt: 'Cum pregătești copilul pentru o primă vizită fără teamă și de ce contează să începi devreme.', image: 'images/blog-3.svg' },
+    { title: '5 sfaturi pentru dinți sănătoși între vizite', date: '15 ian. 2024', read: '5 min de citit', excerpt: 'Află obiceiurile zilnice esențiale care îți păstrează zâmbetul luminos și dinții sănătoși între controalele stomatologice.', image: 'images/blog/healthy-teeth.svg' },
+    { title: 'Beneficiile implanturilor dentare', date: '10 ian. 2024', read: '7 min de citit', excerpt: 'Implanturile dentare oferă o soluție permanentă pentru dinții lipsă. Descoperă de ce ar putea fi alegerea potrivită pentru tine.', image: 'images/blog/dental-implants.svg' },
+    { title: 'Când ar trebui să meargă copilul prima dată la dentist?', date: '5 ian. 2024', read: '4 min de citit', excerpt: 'Îngrijirea dentară timpurie pune bazele unui zâmbet sănătos pe viață. Iată ce trebuie să știe părinții.', image: 'images/blog/pediatric-dentistry.svg' },
   ],
 };
 
 export const FAQ = {
-  eyebrow: 'ÎNTREBĂRI FRECVENTE',
-  title: 'Răspunsuri la întrebările tale',
+  eyebrow: 'FAQ',
+  title: 'Întrebări frecvente',
+  image: { src: 'images/clinic/faq-image.svg', alt: 'Medic stomatolog în consultație cu un pacient' },
   items: [
-    { q: 'Cât de des ar trebui să merg la un control stomatologic?', a: 'Recomandăm un control și o igienizare profesională la fiecare șase luni. Medicul poate recomanda o frecvență diferită în funcție de nevoile tale.' },
-    { q: 'Acceptați asigurări de sănătate?', a: 'Colaborăm cu mai mulți asigurători privați. Contactează-ne înainte de programare și îți confirmăm dacă polița ta este acceptată.' },
-    { q: 'Ce fac în cazul unei urgențe stomatologice?', a: 'Sună-ne imediat. Rezervăm zilnic intervale pentru urgențe, astfel încât să te putem vedea cât mai repede posibil.' },
-    { q: 'Albirea dentară este sigură?', a: 'Da. Albirea realizată sub supravegherea medicului folosește produse profesionale și protocoale care protejează smalțul și gingiile.' },
-    { q: 'Oferiți tratamente pentru copii?', a: 'Da. Echipa noastră are experiență în stomatologie pediatrică și creează un mediu prietenos, în care cei mici se simt în siguranță.' },
+    { q: 'Care este programul clinicii?', a: `Suntem deschiși de luni până vineri între 9:00 și 18:00, iar sâmbăta între 9:00 și 14:00. Duminica este închis. Programările de urgență pot fi disponibile și în afara orelor obișnuite.` }, // TODO: confirmă programul
+    { q: 'Unde se află clinica?', a: `Ne găsești la ${CONTACT.addressLine1}, ${CONTACT.addressLine2}. Pacienții au loc de parcare gratuit, iar clinica este ușor accesibilă cu transportul în comun.` }, // TODO: adresa și detaliile de parcare
+    { q: 'La ce să mă aștept la prima vizită?', a: 'Prima vizită include o examinare completă, radiografii digitale dacă este nevoie și o consultație cu medicul. Discutăm istoricul tău dentar, orice nelămurire, și creăm un plan de tratament personalizat. Vizita durează de obicei 60–90 de minute.' },
+    { q: 'Primiți pacienți noi?', a: 'Da, primim mereu cu drag pacienți noi! Tratăm pacienți de toate vârstele, de la copii la seniori. Sună-ne sau folosește formularul de programare online pentru prima ta vizită.' },
+    { q: 'Ce tehnologie stomatologică folosiți?', a: 'Folosim tehnologie de ultimă generație, inclusiv radiografii digitale, camere intraorale, stomatologie cu laser și imagistică 3D. Aceste instrumente ne ajută să punem diagnostice mai precise și să oferim tratamente mai confortabile.' },
   ],
 };
 
 export const CTA = {
   eyebrow: 'ÎNCEPE ASTĂZI',
   title: 'Pregătit să îți transformi zâmbetul?',
-  text: 'Fă primul pas spre un zâmbet sănătos și luminos. Programează o consultație, iar noi ne ocupăm de restul.',
-  button: 'Programează-te acum',
+  text: 'Programează-te astăzi și fă primul pas spre un zâmbet mai sănătos și mai încrezător. Echipa noastră este pregătită să te ajute.',
+  button: 'Programează-te',
 };
 
 export const FOOTER = {
-  about: 'Clinică stomatologică modernă, dedicată îngrijirii blânde și profesioniste pentru întreaga familie.',
-  social: 'Ne găsești și pe',
-  columns: [
-    { title: 'Linkuri rapide', links: NAV.slice(1) },
-    { title: 'Servicii', links: SERVICES.items.map((s) => ({ label: s.title, href: '#servicii' })) },
+  connect: 'Ne găsești și pe',
+  about: 'Îngrijire stomatologică de specialitate într-un mediu confortabil. Oferim servicii dentare complete pentru toată familia.',
+  quickLinksTitle: 'Linkuri rapide',
+  quickLinks: [
+    { label: 'Acasă', href: '#acasa' },
+    { label: 'Despre noi', href: '#despre' },
+    { label: 'Servicii', href: '#servicii' },
+    { label: 'Pagini', href: '#echipa' },
+    { label: 'Contact', href: '#contact' },
   ],
-  newsletterTitle: 'Newsletter',
-  newsletterText: 'Primește sfaturi de îngrijire și noutăți de la D DENT.',
-  newsletterButton: 'Abonează-te',
+  servicesTitle: 'Servicii',
+  contactTitle: 'Contact',
+  hoursTitle: 'Program',
+  newsletterTitle: 'Abonează-te la newsletter',
+  newsletterText: 'Primește sfaturi de îngrijire dentară, oferte speciale și noutăți direct în inbox.',
+  newsletterPlaceholder: 'Adresa ta de email',
   newsletterSuccess: 'Mulțumim pentru abonare!',
+  copyright: 'D DENT. Toate drepturile rezervate.',
   legal: [
     { label: 'Politica de confidențialitate', href: '#' }, // TODO: pagina reală
     { label: 'Termeni și condiții', href: '#' }, // TODO: pagina reală
-    { label: 'Politica de cookies', href: '#' }, // TODO: pagina reală
+    { label: 'Hartă site', href: '#' }, // TODO: sitemap real
   ],
 };

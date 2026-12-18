@@ -1,21 +1,24 @@
-// Generează imagini placeholder gri (SVG) cu eticheta dimensiunii în /public/images.
+// Generează imagini placeholder gri (SVG) cu eticheta dimensiunii în /public/images,
+// cu aceleași nume (fără extensie) și proporții ca sloturile din șablonul de referință.
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
 const slots = [
-  ['hero-main', 640, 760], ['hero-badge-avatar-1', 80, 80], ['hero-badge-avatar-2', 80, 80], ['hero-badge-avatar-3', 80, 80],
-  ['founder-signature', 96, 96],
-  ['about-1', 600, 720], ['about-2', 420, 500],
-  ['service-1', 640, 440], ['service-2', 640, 440], ['service-3', 640, 440],
-  ['service-4', 640, 440], ['service-5', 640, 440], ['service-6', 640, 440],
-  ['team-1', 600, 720], ['team-2', 600, 720], ['team-3', 600, 720],
-  ['testimonial-1', 96, 96], ['testimonial-2', 96, 96], ['testimonial-3', 96, 96], ['testimonial-4', 96, 96],
-  ['booking', 640, 820],
-  ['blog-1', 800, 560], ['blog-2', 800, 560], ['blog-3', 800, 560],
-  ['cta-bg', 1600, 720],
+  ['hero/home-marquee/01', 600, 500], ['hero/home-marquee/02', 600, 500], ['hero/home-marquee/03', 600, 500], ['hero/home-marquee/04', 600, 500],
+  ['team/dr-james', 600, 800], ['team/dr-emily', 600, 800], ['team/dr-sophia', 600, 800],
+  ['clinic/white-tablet-computer', 800, 600], ['clinic/checking-woman-teeth', 800, 600],
+  ['clinic/dental-tool', 600, 900], ['clinic/video-thumbnail', 1600, 900],
+  ['clinic/dentist-checking', 800, 900], ['clinic/faq-image', 800, 1000],
+  ['testimonials/sarah', 112, 112], ['testimonials/michael', 112, 112], ['testimonials/emily', 112, 112], ['testimonials/david', 112, 112],
+  ['comparisons/compare-before', 1600, 900], ['comparisons/compare-after', 1600, 900],
+  ['blog/healthy-teeth', 800, 500], ['blog/dental-implants', 800, 500], ['blog/pediatric-dentistry', 800, 500],
 ];
-mkdirSync('public/images', { recursive: true });
+const logos = ['wellix', 'nuvia', 'wellora', 'oralis', 'truvia', 'medora'];
+const write = (name, svg) => { const p = `public/images/${name}.svg`; mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, svg); };
 for (const [name, w, h] of slots) {
   const fs = Math.max(10, Math.round(Math.min(w, h) / 9));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#C9CFD2"/><rect x="1" y="1" width="${w - 2}" height="${h - 2}" fill="none" stroke="#B3BABE" stroke-width="2"/><text x="50%" y="50%" fill="#6B757A" font-family="Arial, sans-serif" font-size="${fs}" font-weight="600" text-anchor="middle" dominant-baseline="middle">${w}×${h}</text></svg>`;
-  writeFileSync(`public/images/${name}.svg`, svg);
+  write(name, `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#C9CFD2"/><text x="50%" y="50%" fill="#6B757A" font-family="Arial, sans-serif" font-size="${fs}" font-weight="600" text-anchor="middle" dominant-baseline="middle">${w}×${h}</text></svg>`);
 }
-console.log(`${slots.length} placeholdere generate`);
+logos.forEach((n, i) => write(`logos/${n}`, `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#9AA4AE"/><text x="60" y="21" fill="#fff" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="middle">LOGO ${i + 1} 120×40</text></svg>`));
+// semnătura fondatorului: placeholder transparent, discret (stă în spatele numelui)
+write('signature', `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200"><rect x="2" y="2" width="396" height="196" rx="8" fill="none" stroke="#C9CFD2" stroke-width="2" stroke-dasharray="8 6"/><text x="200" y="40" fill="#AEB6BC" font-family="Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">SEMNĂTURĂ 400×200</text></svg>`);
+console.log(`${slots.length + logos.length + 1} placeholdere generate`);

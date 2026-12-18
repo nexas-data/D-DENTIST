@@ -1,48 +1,55 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { CheckIcon, EnvelopeIcon, FacebookLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, MapPinIcon, MinusIcon, PaperPlaneTiltIcon, PhoneIcon, PlusIcon, SparkleIcon, TwitterLogoIcon, XIcon } from '@phosphor-icons/react';
 import { useState, type FormEvent } from 'react';
-import { BLOG, BRAND, CONTACT, CTA, FAQ, FOOTER, HOURS, PRICING, SOCIAL } from '../lib/content';
-import { Logo } from './Navbar';
-import { ArrowIcon, Button, Check, EASE, Reveal, SectionHeading } from './ui';
+import { BLOG, CONTACT, CTA, FAQ, FOOTER, HOURS, PRICING, SERVICE_ITEMS, SOCIAL } from '../lib/content';
+import { Logo } from './Header';
+import { PhoneButton } from './Sections1';
+import { ArrowButton, btn, Eyebrow, H2 } from './ui';
 
 /* 9. PREȚURI */
 export function Pricing() {
   return (
-    <section id="preturi" className="bg-surface py-20 md:py-32">
-      <div className="mx-auto max-w-site px-5 md:px-8">
-        <SectionHeading eyebrow={PRICING.eyebrow} title={PRICING.title} center />
-        <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
-          {PRICING.plans.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.1}
-              className={`group relative flex flex-col rounded-xl2 p-8 transition-all duration-500 ease-smooth hover:-translate-y-2 md:p-10 ${p.featured ? 'bg-ink text-white shadow-card' : 'bg-white text-ink shadow-soft hover:shadow-card'}`}>
-              {p.featured && (
-                <span className="absolute right-6 top-6 rounded-full bg-accent px-3 py-1 text-[12px] font-bold text-ink">Cel mai ales</span>
-              )}
-              <h3 className="font-heading text-[22px] font-bold">{p.name}</h3>
-              <p className={`mt-2 text-[15px] ${p.featured ? 'text-white/70' : 'text-body'}`}>{p.desc}</p>
-              <div className="mt-8 flex items-end gap-2">
-                <span className="font-heading text-[56px] font-extrabold leading-none tracking-[-0.03em]">{p.price}</span>
-                <span className={`pb-1.5 text-[16px] font-medium ${p.featured ? 'text-white/70' : 'text-body'}`}>lei/lună</span>
+    <section id="preturi" className="relative overflow-hidden bg-background-secondary py-20 md:py-24 lg:py-32">
+      <div className="container mx-auto">
+        <div className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
+          <Eyebrow>{PRICING.eyebrow}</Eyebrow>
+          <h2 className={`mt-4 ${H2}`}>{PRICING.title}</h2>
+        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {PRICING.plans.map((p) => (
+            <div key={p.name} className="relative flex flex-col rounded-2xl border border-border bg-background p-6 transition-all duration-normal hover:border-primary/50 hover:shadow-md sm:p-8">
+              <div className="mb-6">
+                <h3 className="font-heading text-2xl text-foreground">{p.name}</h3>
+                <p className="mt-1 font-body text-sm text-foreground-muted">{p.desc}</p>
+                <div className="mt-6 flex items-baseline gap-1">
+                  <span className="font-heading text-5xl text-foreground sm:text-6xl">{p.price}</span>
+                  <span className="font-body text-sm text-foreground-muted">{PRICING.currency} {PRICING.per}</span>
+                </div>
               </div>
-              <div className={`my-8 h-px ${p.featured ? 'bg-white/15' : 'bg-line'}`} />
-              <ul className="flex flex-1 flex-col gap-4">
+              <div className="mb-6 border-t border-border" />
+              <p className="mb-4 font-ui text-xs font-semibold uppercase tracking-wide text-foreground-muted">{PRICING.included}</p>
+              <ul className="mb-8 grow space-y-3">
                 {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-[16px]">
-                    <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${p.featured ? 'bg-accent text-ink' : 'bg-primary-light text-primary'}`}><Check className="h-3 w-3" /></span>
-                    {f}
+                  <li key={f.t} className="flex items-start gap-3">
+                    {f.ok
+                      ? <CheckIcon size={20} weight="bold" className="mt-0.5 shrink-0 text-[#00bb7f]" aria-label="Inclus" />
+                      : <XIcon size={20} className="mt-0.5 shrink-0 text-foreground-muted/50" aria-label="Nu este inclus" />}
+                    <span className={`font-body text-sm ${f.ok ? 'text-foreground' : 'text-foreground-muted/50'}`}>{f.t}</span>
                   </li>
                 ))}
               </ul>
-              <Button href="#programare" variant={p.featured ? 'light' : 'primary'} className="mt-10 w-full justify-between">{PRICING.cta}</Button>
-              <p className={`mt-4 text-center text-[13px] ${p.featured ? 'text-white/60' : 'text-body'}`}>{PRICING.terms}</p>
-            </Reveal>
+              <a href="#programare" className={btn(p.featured ? 'primary' : 'outline', 'w-full')}>{PRICING.cta}</a>
+              <p className="mt-4 font-body text-xs italic text-foreground-muted">{PRICING.terms}</p>
+            </div>
           ))}
         </div>
-        <Reveal className="mt-12 text-center text-[17px] text-body">
-          {PRICING.custom}{' '}
-          <a href="#contact" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary">{PRICING.customLink}</a>
-        </Reveal>
+        <div className="mt-6 rounded-lg bg-slate-950 p-4 text-center">
+          <p className="text-center font-body text-sm text-white">
+            {PRICING.custom}{' '}
+            <a className="text-primary-light hover:underline" href="#contact">{PRICING.customLink}</a>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -51,34 +58,34 @@ export function Pricing() {
 /* 10. BLOG */
 export function Blog() {
   return (
-    <section id="blog" className="py-20 md:py-32">
-      <div className="mx-auto max-w-site px-5 md:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow={BLOG.eyebrow} title={BLOG.title} />
-          <Reveal><Button href="#blog" variant="outline">{BLOG.cta}</Button></Reveal>
+    <section id="blog" className="relative overflow-hidden bg-background-tertiary py-20 md:py-24 lg:py-32">
+      <div className="container mx-auto">
+        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-16">
+          <div>
+            <Eyebrow>{BLOG.eyebrow}</Eyebrow>
+            <h2 className={`mt-4 ${H2}`}>{BLOG.title}</h2>
+          </div>
+          <div className="hidden shrink-0 sm:block"><ArrowButton href="#blog">{BLOG.cta}</ArrowButton></div>
         </div>
-        <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {BLOG.posts.map((b, i) => (
-            <Reveal as="article" key={b.title} delay={i * 0.1} className="group">
-              <a href="#blog" className="block">
-                <div className="relative aspect-[800/560] overflow-hidden rounded-card">
-                  <img src={b.image} alt={b.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-smooth group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/10" />
-                </div>
-                <div className="mt-6 flex items-center gap-3 text-[14px] text-body">
-                  <time>{b.date}</time>
-                  <span className="h-1 w-1 rounded-full bg-body/50" />
-                  <span>{b.read}</span>
-                </div>
-                <h3 className="mt-3 font-heading text-[22px] font-bold leading-[1.3] tracking-[-0.01em] text-ink transition-colors duration-300 group-hover:text-primary">{b.title}</h3>
-                <p className="mt-3 text-[16px] leading-[1.65] text-body">{b.excerpt}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-primary">
-                  Citește articolul <ArrowIcon className="h-4 w-4 transition-transform duration-500 ease-smooth group-hover:rotate-45" />
-                </span>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {BLOG.posts.map((b) => (
+            <article key={b.title} className="group flex flex-col overflow-hidden rounded-2xl bg-background transition-all duration-normal hover:shadow-md">
+              <a className="relative block aspect-16/10 overflow-hidden" href="#blog" aria-label={b.title}>
+                <img className="absolute inset-0 h-full w-full object-cover transition-transform duration-normal group-hover:scale-105" src={b.image} alt={b.title} loading="lazy" />
               </a>
-            </Reveal>
+              <div className="flex grow flex-col p-5 sm:p-6">
+                <div className="mb-3 flex items-center gap-3 font-body text-xs font-medium uppercase text-primary">
+                  <span>{b.date}</span><span className="h-1 w-1 rounded-full bg-foreground-muted" /><span>{b.read}</span>
+                </div>
+                <a href="#blog">
+                  <h3 className="mb-2 font-heading text-2xl leading-snug text-foreground transition-colors duration-normal group-hover:text-primary">{b.title}</h3>
+                </a>
+                <p className="line-clamp-2 font-body text-sm leading-relaxed text-foreground-muted">{b.excerpt}</p>
+              </div>
+            </article>
           ))}
         </div>
+        <div className="mt-10 text-center sm:hidden"><ArrowButton href="#blog">{BLOG.cta}</ArrowButton></div>
       </div>
     </section>
   );
@@ -88,44 +95,38 @@ export function Blog() {
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="bg-surface py-20 md:py-32">
-      <div className="mx-auto grid grid-cols-1 max-w-site gap-12 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div>
-          <SectionHeading eyebrow={FAQ.eyebrow} title={FAQ.title} />
-          <Reveal delay={0.1}>
-            <p className="mt-5 text-[17px] leading-[1.7] text-body">
-              Nu ai găsit răspunsul? Sună-ne la <a href={CONTACT.phoneHref} className="font-semibold text-primary">{CONTACT.phoneDisplay}</a>.
-            </p>
-          </Reveal>
-        </div>
-        <div className="flex flex-col gap-4">
-          {FAQ.items.map((f, i) => {
-            const isOpen = open === i;
-            return (
-              <Reveal key={f.q} delay={i * 0.06} y={24}
-                className={`rounded-card border bg-white transition-colors duration-300 ${isOpen ? 'border-primary/40 shadow-soft' : 'border-transparent'}`}>
-                <h3>
-                  <button id={`faq-q-${i}`} aria-controls={`faq-a-${i}`} aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-6 p-6 text-left font-heading text-[18px] font-bold text-ink md:p-7 md:text-[20px]">
-                    {f.q}
-                    <span className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full transition-colors duration-300 ${isOpen ? 'bg-primary text-white' : 'bg-surface text-ink'}`}>
-                      <span className="absolute h-0.5 w-4 bg-current" />
-                      <motion.span className="absolute h-4 w-0.5 bg-current" animate={{ rotate: isOpen ? 90 : 0, opacity: isOpen ? 0 : 1 }} transition={{ duration: 0.35, ease: EASE }} />
-                    </span>
-                  </button>
-                </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}
-                      initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: EASE }} className="overflow-hidden">
-                      <p className="px-6 pb-7 text-[16px] leading-[1.7] text-body md:px-7">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </Reveal>
-            );
-          })}
+    <section id="faq" className="relative overflow-hidden bg-background-secondary pb-20 pt-20 md:pb-24 md:pt-24 lg:pb-32 lg:pt-32">
+      <div className="container mx-auto">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative order-2 h-[400px] overflow-hidden rounded-2xl lg:order-1 lg:h-auto">
+            <img className="absolute inset-0 h-full w-full object-cover" src={FAQ.image.src} alt={FAQ.image.alt} loading="lazy" />
+          </div>
+          <div className="order-1 lg:order-2">
+            <div className="mb-8 lg:mb-10">
+              <Eyebrow>{FAQ.eyebrow}</Eyebrow>
+              <h2 className={`mt-4 ${H2}`}>{FAQ.title}</h2>
+            </div>
+            <div className="space-y-3">
+              {FAQ.items.map((f, i) => {
+                const isOpen = open === i;
+                return (
+                  <div key={f.q} className={`rounded-xl border bg-background transition-all duration-300 ${isOpen ? 'border-primary' : 'border-border hover:border-primary/50'}`}>
+                    <h3>
+                      <button id={`faq-q-${i}`} aria-controls={`faq-a-${i}`} aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between gap-4 p-4 text-left sm:p-5">
+                        <span className="font-heading text-base text-foreground sm:text-lg">{f.q}</span>
+                        <div className="shrink-0 text-primary transition-colors duration-300">{isOpen ? <MinusIcon size={20} aria-hidden /> : <PlusIcon size={20} aria-hidden />}</div>
+                      </button>
+                    </h3>
+                    <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-96' : 'max-h-0'}`} aria-hidden={!isOpen}>
+                      <div className="px-4 pb-4 sm:px-5 sm:pb-5">
+                        <p className="font-body text-sm leading-relaxed text-foreground/70 sm:text-base">{f.a}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -135,34 +136,30 @@ export function Faq() {
 /* 12. CTA */
 export function Cta() {
   return (
-    <section className="px-5 py-20 md:px-8 md:py-28">
-      <Reveal className="relative mx-auto max-w-site overflow-hidden rounded-xl2 bg-primary">
-        <img src="images/cta-bg.svg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity" loading="lazy" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary/90 to-primary/60" />
-        <div className="relative mx-auto flex max-w-[760px] flex-col items-center px-6 py-20 text-center md:py-28">
-          <span className="inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />{CTA.eyebrow}
-          </span>
-          <h2 className="mt-4 font-heading text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-white md:text-[52px]">{CTA.title}</h2>
-          <p className="mt-5 max-w-[560px] text-[17px] leading-[1.7] text-white/80">{CTA.text}</p>
-          <Button href="#programare" variant="light" className="mt-10">{CTA.button}</Button>
+    <section className="relative overflow-hidden bg-background-secondary pb-20 md:pb-24 lg:pb-32">
+      <div className="container mx-auto">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-primary/10 to-background-secondary px-8 pt-16 lg:p-32">
+          <div className="space-y-8 text-center">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-background py-1 pl-1 pr-4 font-ui text-xs font-semibold uppercase tracking-wide text-primary">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10"><SparkleIcon size={16} weight="fill" aria-hidden /></div>
+                {CTA.eyebrow}
+              </div>
+              <h2 className={`mx-auto max-w-3xl ${H2}`}>{CTA.title}</h2>
+              <p className="mx-auto max-w-2xl font-body text-lg leading-relaxed text-foreground-muted">{CTA.text}</p>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <ArrowButton href="#programare">{CTA.button}</ArrowButton>
+              <PhoneButton />
+            </div>
+          </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
 
-/* 13. FOOTER */
-const ICONS: Record<string, string> = {
-  Facebook: 'M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6Z',
-  Instagram: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z',
-  TikTok: 'M16.6 2h-3.3v13.2a2.8 2.8 0 1 1-2-2.7V9.1a6.1 6.1 0 1 0 5.3 6.1V8.6a8 8 0 0 0 4.4 1.3V6.6a4.4 4.4 0 0 1-4.4-4.6Z',
-  YouTube: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z',
-};
-function SocialIcon({ name }: { name: string }) {
-  return <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden><path d={ICONS[name]} fillRule="evenodd" /></svg>;
-}
-
+/* 13. FOOTER (bandă „Ne găsești și pe” + footer) */
 export function Footer() {
   const [subscribed, setSubscribed] = useState(false);
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -171,75 +168,95 @@ export function Footer() {
     setSubscribed(true);
     e.currentTarget.reset();
   };
+  const linkCls = 'text-sm font-medium text-foreground/60 transition-colors duration-fast hover:text-primary';
+  const socials = [
+    { href: SOCIAL.facebook, label: 'Facebook', Icon: FacebookLogoIcon },
+    { href: SOCIAL.instagram, label: 'Instagram', Icon: InstagramLogoIcon },
+    { href: SOCIAL.twitter, label: 'X / Twitter', Icon: TwitterLogoIcon },
+    { href: SOCIAL.linkedin, label: 'LinkedIn', Icon: LinkedinLogoIcon },
+  ];
   return (
-    <footer id="contact" className="bg-ink pt-20 text-white/70">
-      <div className="mx-auto grid grid-cols-1 max-w-site gap-12 px-5 md:px-8 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.2fr]">
-        <div>
-          <Logo light />
-          <p className="mt-6 max-w-[320px] text-[15px] leading-[1.7]">{FOOTER.about}</p>
-          <ul className="mt-6 space-y-2 text-[15px]">
-            <li><a href={CONTACT.phoneHref} className="transition-colors hover:text-white">{CONTACT.phoneDisplay}</a></li>
-            <li><a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-white">{CONTACT.email}</a></li>
-            <li><a href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">{CONTACT.address}</a></li>
-          </ul>
-          <p className="mt-8 text-[14px] font-semibold text-white">{FOOTER.social}</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {SOCIAL.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                  className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white transition-all duration-300 hover:border-accent hover:bg-accent hover:text-ink">
-                  <SocialIcon name={s.label} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        {FOOTER.columns.map((c) => (
-          <div key={c.title}>
-            <h3 className="font-heading text-[17px] font-bold text-white">{c.title}</h3>
-            <ul className="mt-6 space-y-3 text-[15px]">
-              {c.links.map((l) => (
-                <li key={l.label}><a href={l.href} className="inline-block transition-all duration-300 hover:translate-x-1 hover:text-white">{l.label}</a></li>
-              ))}
-            </ul>
+    <>
+      <section id="contact" className="relative overflow-hidden bg-primary">
+        <div className="container mx-auto py-12">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:gap-6">
+            <h2 className="font-heading text-xl text-white sm:text-2xl">{FOOTER.connect}</h2>
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
+              <a className="flex items-center gap-3 text-white transition-colors duration-normal hover:text-white/80" href={CONTACT.phoneHref}>
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10"><PhoneIcon size={16} weight="fill" aria-hidden /></div>
+                <span className="font-heading text-xl">{CONTACT.phoneDisplay}</span>
+              </a>
+              <a className="flex items-center gap-3 text-white transition-colors duration-normal hover:text-white/80" href={`mailto:${CONTACT.email}`}>
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10"><EnvelopeIcon size={16} weight="fill" aria-hidden /></div>
+                <span className="font-heading text-xl">{CONTACT.email}</span>
+              </a>
+            </div>
           </div>
-        ))}
-        <div>
-          <h3 className="font-heading text-[17px] font-bold text-white">Program</h3>
-          <ul className="mt-6 space-y-3 text-[15px]">
-            {HOURS.map((h) => (
-              <li key={h.day} className="flex justify-between gap-4 border-b border-white/10 pb-3">
-                <span>{h.day}</span><span className="font-semibold text-white">{h.time}</span>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-10 font-heading text-[17px] font-bold text-white">{FOOTER.newsletterTitle}</h3>
-          <p className="mt-3 text-[15px]">{FOOTER.newsletterText}</p>
-          <form onSubmit={onSubmit} className="mt-5 flex rounded-full bg-white/10 p-1.5 focus-within:ring-2 focus-within:ring-accent">
-            <label htmlFor="nl-email" className="sr-only">Adresa de email</label>
-            <input id="nl-email" type="email" required placeholder="Adresa ta de email"
-              className="min-w-0 flex-1 bg-transparent px-4 text-[16px] text-white outline-none placeholder:text-white/40" />
-            <button type="submit" className="rounded-full bg-accent px-5 py-3 text-[14px] font-bold text-ink transition-colors duration-300 hover:bg-white">{FOOTER.newsletterButton}</button>
-          </form>
-          <AnimatePresence>
-            {subscribed && (
-              <motion.p role="status" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-3 text-[14px] text-accent">{FOOTER.newsletterSuccess}</motion.p>
-            )}
-          </AnimatePresence>
         </div>
-      </div>
-      <div className="mx-auto mt-16 flex max-w-site flex-col items-center justify-between gap-4 border-t border-white/10 px-5 py-8 text-[14px] md:flex-row md:px-8">
-        <p>© {new Date().getFullYear()} {BRAND}. Toate drepturile rezervate.</p>
-        <ul className="flex flex-wrap justify-center gap-6">
-          {FOOTER.legal.map((l) => <li key={l.label}><a href={l.href} className="transition-colors hover:text-white">{l.label}</a></li>)}
-        </ul>
-        <a href="#acasa" className="group flex items-center gap-2 text-white">
-          Înapoi sus
-          <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20 transition-colors group-hover:bg-white group-hover:text-ink">
-            <ArrowIcon className="h-4 w-4 -rotate-45" />
-          </span>
-        </a>
-      </div>
-    </footer>
+      </section>
+      <footer className="bg-[#e8effe] text-foreground/70">
+        <div className="container mx-auto px-4 py-12 lg:py-16">
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <div className="mb-4 flex items-center gap-2"><Logo /></div>
+              <p className="mb-4 text-sm leading-relaxed text-foreground/60">{FOOTER.about}</p>
+              <div className="flex gap-2">
+                {socials.map(({ href, label, Icon }) => (
+                  <a key={label} className="flex h-10 w-10 items-center justify-center rounded-full border border-transparent bg-background text-primary transition-all duration-fast hover:bg-primary hover:text-white" href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                    <Icon size={18} weight="fill" aria-hidden />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="mb-4 font-heading text-xl text-foreground sm:text-2xl">{FOOTER.quickLinksTitle}</h3>
+              <ul className="space-y-2">{FOOTER.quickLinks.map((l) => <li key={l.label}><a className={linkCls} href={l.href}>{l.label}</a></li>)}</ul>
+            </div>
+            <div>
+              <h3 className="mb-4 font-heading text-xl text-foreground sm:text-2xl">{FOOTER.servicesTitle}</h3>
+              <ul className="space-y-2">{SERVICE_ITEMS.map((s) => <li key={s.title}><a className={linkCls} href="#servicii">{s.title}</a></li>)}</ul>
+            </div>
+            <div>
+              <h3 className="mb-4 font-heading text-xl text-foreground sm:text-2xl">{FOOTER.contactTitle}</h3>
+              <ul className="space-y-3 text-sm font-medium text-foreground/60">
+                <li className="flex items-start gap-2"><MapPinIcon size={16} weight="fill" className="mt-0.5 shrink-0 text-primary" aria-hidden /><span>{CONTACT.addressLine1}<br />{CONTACT.addressLine2}</span></li>
+                <li className="flex items-center gap-2"><PhoneIcon size={16} weight="fill" className="shrink-0 text-primary" aria-hidden /><a className="transition-colors duration-fast hover:text-primary" href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></li>
+                <li className="flex items-center gap-2"><EnvelopeIcon size={16} weight="fill" className="shrink-0 text-primary" aria-hidden /><a className="transition-colors duration-fast hover:text-primary" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+              </ul>
+              <div className="mt-6">
+                <h4 className="mb-2 font-heading text-xl text-foreground sm:text-2xl">{FOOTER.hoursTitle}</h4>
+                <p className="text-sm font-medium text-foreground/60">{HOURS.map((h, i) => <span key={h}>{h}{i < HOURS.length - 1 && <br />}</span>)}</p>
+              </div>
+            </div>
+          </div>
+          <div className="mt-12 border-t border-foreground/10 pt-8">
+            <div className="mx-auto max-w-md text-center">
+              <h3 className="mb-2 font-heading text-2xl text-foreground">{FOOTER.newsletterTitle}</h3>
+              <p className="mb-4 text-sm text-foreground/60">{FOOTER.newsletterText}</p>
+              <form onSubmit={onSubmit}>
+                <div className="relative">
+                  <label htmlFor="nl-email" className="sr-only">{FOOTER.newsletterPlaceholder}</label>
+                  <input id="nl-email" name="nl-email" className="w-full rounded-full border border-foreground/10 bg-background px-4 py-3 pr-12 font-body text-base text-foreground transition-all duration-fast placeholder:text-foreground/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 sm:text-sm" type="email" required placeholder={FOOTER.newsletterPlaceholder} />
+                  <div className="absolute right-1.5 top-1/2 -translate-y-1/2">
+                    <button className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition-colors duration-fast hover:bg-primary-dark disabled:opacity-50" type="submit" aria-label="Abonează-te">
+                      <PaperPlaneTiltIcon size={16} weight="fill" aria-hidden />
+                    </button>
+                  </div>
+                </div>
+                {subscribed && <p role="status" className="mt-3 text-sm text-primary">{FOOTER.newsletterSuccess}</p>}
+              </form>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-foreground/10 bg-[#e1eafe]">
+          <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-foreground/50 md:flex-row">
+            <p>© {new Date().getFullYear()} {FOOTER.copyright}</p>
+            <div className="flex flex-wrap justify-center gap-6">
+              {FOOTER.legal.map((l) => <a key={l.label} className="transition-colors duration-fast hover:text-primary" href={l.href}>{l.label}</a>)}
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }
