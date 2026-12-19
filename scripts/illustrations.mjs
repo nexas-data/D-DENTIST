@@ -1,7 +1,7 @@
 // Generează ilustrațiile vectoriale ale site-ului D DENT în /public/images.
 // Aceleași nume și proporții ca sloturile din șablon; stil plat, în paleta site-ului.
 // Rulare: node scripts/illustrations.mjs
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const C = {
@@ -266,5 +266,7 @@ files['blog/pediatric-dentistry'] = svg(800, 500,
    ${sparkle(560, 150, 1.6)}${sparkle(230, 330, 1.3, '#ffb020')}`,
   bgGrad('g', '#eaf1ff', '#fff8ec'));
 
-for (const [name, content] of Object.entries(files)) write(name, content);
-console.log(`${Object.keys(files).length} ilustrații generate`);
+// sloturile care au deja fotografie (scripts/photos.py -> .jpg) nu primesc ilustrație
+const todo = Object.entries(files).filter(([name]) => !existsSync(`public/images/${name}.jpg`));
+for (const [name, content] of todo) write(name, content);
+console.log(`${todo.length} ilustrații generate (${Object.keys(files).length - todo.length} sloturi au fotografie)`);

@@ -50,12 +50,14 @@ export const NAV = {
   cta: 'Programează-te',
 };
 
+const HERO_ALTS = ['Cabinetul stomatologic D DENT', 'Unit dentar cu piese de mână', 'Model dentar și periuță de dinți', 'Tavă cu instrumente stomatologice'];
+
 export const HERO = {
   eyebrow: 'EXCELENȚĂ ÎN STOMATOLOGIE DIN 2010',
   title: 'Zâmbete sănătoase, încredere deplină',
   subtitle: 'Oferim îngrijire stomatologică modernă, blândă și profesionistă, gândită să îți păstreze zâmbetul luminos și sănătos.',
   primary: 'Programează-te',
-  images: [1, 2, 3, 4].map((n) => ({ src: `images/hero/home-marquee/0${n}.svg`, alt: `Clinica D DENT ${n}` })),
+  images: [1, 2, 3, 4].map((n) => ({ src: `images/hero/home-marquee/0${n}.jpg`, alt: HERO_ALTS[n - 1] })),
 };
 
 export const MISSION = {
@@ -66,8 +68,8 @@ export const MISSION = {
   avatar: 'images/team/dr-james.svg',
   signature: 'images/signature.svg',
   images: [
-    { src: 'images/clinic/white-tablet-computer.svg', alt: 'Medic care arată o radiografie dentară pe tabletă' },
-    { src: 'images/clinic/checking-woman-teeth.svg', alt: 'Medic care examinează dinții unei paciente' },
+    { src: 'images/clinic/white-tablet-computer.jpg', alt: 'Radiografie dentară panoramică pe negatoscop' },
+    { src: 'images/clinic/checking-woman-teeth.jpg', alt: 'Cărucior cu instrumente sterilizate lângă scaunul stomatologic' },
   ],
 };
 
@@ -92,7 +94,7 @@ export const ABOUT = {
     { value: 10, suffix: 'K+', label: 'Pacienți mulțumiți' },
     { value: 98, suffix: '%', label: 'Rată de satisfacție' },
   ],
-  image: { src: 'images/clinic/dental-tool.svg', alt: 'Medic stomatolog care ține un instrument dentar' },
+  image: { src: 'images/clinic/dental-tool.jpg', alt: 'Model dentar și clepsidră pentru periajul de două minute' },
 };
 
 export const SERVICES = {
@@ -103,8 +105,8 @@ export const SERVICES = {
   link: 'Află mai multe',
   video: {
     title: 'Grijă pentru tine, mereu',
-    image: 'images/clinic/video-thumbnail.svg',
-    alt: 'Medic stomatolog lângă un pacient',
+    image: 'images/clinic/video-thumbnail.jpg',
+    alt: 'Recepția clinicii D DENT',
     url: '', // TODO: adaugă linkul videoclipului de prezentare (ex. YouTube embed)
   },
 };
@@ -150,7 +152,7 @@ export const BOOKING = {
   eyebrow: 'PROGRAMEAZĂ-TE',
   title: 'Zâmbete sănătoase încep aici',
   text: 'Programează-te în doar câteva clicuri. Echipa noastră este pregătită să îți ofere îngrijire personalizată, care îți menține dinții și gingiile în formă maximă.',
-  image: { src: 'images/clinic/dentist-checking.svg', alt: 'Medic stomatolog care examinează o pacientă' },
+  image: { src: 'images/clinic/dentist-checking.jpg', alt: 'Cabinetul stomatologic D DENT' },
   labels: { name: 'Nume complet', phone: 'Telefon', email: 'Adresă de email', service: 'Serviciu', date: 'Data preferată', time: 'Ora preferată', notes: 'Note suplimentare', optional: '(opțional)' },
   placeholders: { name: 'Ion Popescu', phone: '07xx xxx xxx', email: 'ion@exemplu.ro', service: 'Alege un serviciu', time: 'Alege ora', notes: 'Orice nelămurire sau cerință specifică...' },
   times: ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
@@ -200,16 +202,16 @@ export const BLOG = {
   title: 'Informații, povești și noutăți',
   cta: 'Vezi toate articolele',
   posts: [
-    { title: '5 sfaturi pentru dinți sănătoși între vizite', date: '15 ian. 2024', read: '5 min de citit', excerpt: 'Află obiceiurile zilnice esențiale care îți păstrează zâmbetul luminos și dinții sănătoși între controalele stomatologice.', image: 'images/blog/healthy-teeth.svg' },
-    { title: 'Beneficiile implanturilor dentare', date: '10 ian. 2024', read: '7 min de citit', excerpt: 'Implanturile dentare oferă o soluție permanentă pentru dinții lipsă. Descoperă de ce ar putea fi alegerea potrivită pentru tine.', image: 'images/blog/dental-implants.svg' },
-    { title: 'Când ar trebui să meargă copilul prima dată la dentist?', date: '5 ian. 2024', read: '4 min de citit', excerpt: 'Îngrijirea dentară timpurie pune bazele unui zâmbet sănătos pe viață. Iată ce trebuie să știe părinții.', image: 'images/blog/pediatric-dentistry.svg' },
+    { title: '5 sfaturi pentru dinți sănătoși între vizite', date: '15 ian. 2024', read: '5 min de citit', excerpt: 'Află obiceiurile zilnice esențiale care îți păstrează zâmbetul luminos și dinții sănătoși între controalele stomatologice.', image: 'images/blog/healthy-teeth.jpg' },
+    { title: 'Beneficiile implanturilor dentare', date: '10 ian. 2024', read: '7 min de citit', excerpt: 'Implanturile dentare oferă o soluție permanentă pentru dinții lipsă. Descoperă de ce ar putea fi alegerea potrivită pentru tine.', image: 'images/blog/dental-implants.jpg' },
+    { title: 'Când ar trebui să meargă copilul prima dată la dentist?', date: '5 ian. 2024', read: '4 min de citit', excerpt: 'Îngrijirea dentară timpurie pune bazele unui zâmbet sănătos pe viață. Iată ce trebuie să știe părinții.', image: 'images/blog/pediatric-dentistry.jpg' },
   ],
 };
 
 export const FAQ = {
   eyebrow: 'FAQ',
   title: 'Întrebări frecvente',
-  image: { src: 'images/clinic/faq-image.svg', alt: 'Medic stomatolog în consultație cu un pacient' },
+  image: { src: 'images/clinic/faq-image.jpg', alt: 'Unit dentar cu piese de mână' },
   items: [
     { q: 'Care este programul clinicii?', a: `Suntem deschiși de luni până vineri între 9:00 și 18:00, iar sâmbăta între 9:00 și 14:00. Duminica este închis. Programările de urgență pot fi disponibile și în afara orelor obișnuite.` }, // TODO: confirmă programul
     { q: 'Unde se află clinica?', a: `Ne găsești la ${CONTACT.addressLine1}, ${CONTACT.addressLine2}. Pacienții au loc de parcare gratuit, iar clinica este ușor accesibilă cu transportul în comun.` }, // TODO: adresa și detaliile de parcare

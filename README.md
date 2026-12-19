@@ -18,7 +18,8 @@ npm start          # servește out/ pe http://localhost:3000
 Unelte suplimentare:
 
 ```bash
-node scripts/illustrations.mjs                                   # regenerează ilustrațiile vectoriale din public/images
+python3 scripts/photos.py                                        # decupează/optimizează fotografiile din photos/ în public/images
+node scripts/illustrations.mjs                                   # regenerează ilustrațiile (doar sloturile fără fotografie)
 node scripts/placeholders.mjs                                    # (opțional) revine la dreptunghiuri gri cu dimensiunea
 node scripts/screenshots.mjs http://localhost:3000 docs/screenshots  # capturi 1440/1024/768/390 + erori consolă
 node scripts/build-artifact.mjs                                  # variantă cu căi relative (artifact/) pentru găzduire într-un subfolder
@@ -44,31 +45,26 @@ python3 scripts/patch-ovo.py Ovo-Regular.ttf app/fonts/ddent-serif.woff2  # rege
 
 Ancore: `#acasa`, `#despre`, `#servicii`, `#echipa`, `#testimoniale`, `#programare`, `#preturi`, `#blog`, `#faq`, `#contact`.
 
-## Imagini (`public/images`, ilustrații vectoriale SVG)
+## Imagini (`public/images`)
 
-Toate imaginile sunt ilustrații plate desenate în cod (`scripts/illustrations.mjs`), în paleta site-ului:
-cabinet cu scaun stomatologic, dinte cu periuță, zâmbet, instrumente, radiografie pe tabletă, implant,
-înainte/după etc. Echipa și testimonialele folosesc **portrete abstracte** (fără trăsături faciale), ca să nu
-pară persoane reale. Nicio imagine nu provine din șablon.
+**Fotografii ale clinicii** (originalele în `photos/`, decupate și optimizate cu `python3 scripts/photos.py`):
 
-Au aceleași nume și proporții ca sloturile din șablon. Când ai fotografii proprii (mai ales cu echipa),
-înlocuiește fișierele; dacă folosești `.jpg`/`.webp`, schimbă extensia în `lib/content.ts`.
+| Slot | Fotografie |
+|---|---|
+| Carusel hero 01–04 | cabinet, unit cu piese de mână, model dentar, tavă cu instrumente |
+| Misiune (2 imagini) | radiografie panoramică, cărucior cu instrumente sterilizate |
+| Despre noi | kit de igienă (clepsidră + model dentar), decupaj vertical |
+| Banda video | recepția D DENT |
+| Programare | cabinetul (decupaj vertical) |
+| FAQ | unitul cu piese de mână (decupaj vertical) |
+| Blog | kit de igienă, radiografie, model dentar |
 
-| Fișier | Dimensiune | Unde apare |
-|---|---|---|
-| `hero/home-marquee/01–04` | 600×500 | caruselul curbat din hero |
-| `signature` | 400×200 | semnătura fondatorului (în spatele numelui) |
-| `team/dr-james` | 600×800 | avatarul fondatorului + cardul DR2 |
-| `team/dr-emily`, `team/dr-sophia` | 600×800 | cardurile DR1 și DR3 |
-| `clinic/white-tablet-computer`, `clinic/checking-woman-teeth` | 800×600 | cele două imagini de sub misiune |
-| `clinic/dental-tool` | 600×900 | Despre noi |
-| `clinic/video-thumbnail` | 1600×900 | banda video „Grijă pentru tine, mereu” |
-| `testimonials/sarah, michael, emily, david` | 112×112 | avatarele DR4–DR7 |
-| `logos/wellix … medora` | 120×40 | banda de logo-uri parteneri |
-| `comparisons/compare-before`, `compare-after` | 1600×900 | slider înainte/după |
-| `clinic/dentist-checking` | 800×900 | lângă formularul de programare |
-| `blog/healthy-teeth, dental-implants, pediatric-dentistry` | 800×500 | articolele de blog |
-| `clinic/faq-image` | 800×1000 | lângă FAQ |
+Pentru a schimba o fotografie: pune fișierul în `photos/` și editează lista `SLOTS` din `scripts/photos.py`
+(sursă, raport, centrul decupajului), apoi rulează scriptul.
+
+**Ilustrații vectoriale** (`node scripts/illustrations.mjs`) rămân doar unde nu există fotografie:
+portretele abstracte ale echipei și ale pacienților, slider-ul înainte/după, semnătura și logo-urile
+partenerilor. Scriptul sare peste sloturile care au deja `.jpg`. Nicio imagine nu provine din șablon.
 
 ## TODO de completat
 
@@ -83,7 +79,7 @@ grep -rn TODO lib components
 - **Nume medici**: DR1, DR2, DR3 sunt nume de test.
 - **Testimoniale**: DR4–DR7 și textele sunt de test — înlocuiește cu recenzii reale, cu acordul pacienților.
 - **Logo-uri parteneri**: 6 mărci generice „Partener” în banda de sub testimoniale.
-- **Fotografii**: ilustrațiile (în special portretele echipei) se înlocuiesc cu fotografii reale ale clinicii.
+- **Fotografii echipă / înainte-după**: portretele abstracte și slider-ul ilustrat se înlocuiesc cu fotografii reale (cu acordul persoanelor).
 - **Video**: linkul videoclipului de prezentare (`SERVICES.video.url`).
 - **Formular programare** (`components/Sections2.tsx`): momentan afișează doar confirmarea; conectează-l la un backend / serviciu de email.
 - **Newsletter** (`components/Sections3.tsx`): conectează la Mailchimp / Brevo etc.

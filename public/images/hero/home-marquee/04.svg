@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6efff"/><stop offset="1" stop-color="#f3f7ff"/></linearGradient></defs><rect width="600" height="500" fill="url(#g)"/><circle cx="120" cy="90" r="90" fill="#cfdffe" opacity="0.5"/>
-   <rect x="70" y="150" width="460" height="260" rx="40" fill="#ffffff" stroke="#cfdffe" stroke-width="4"/><rect x="95" y="175" width="410" height="210" rx="26" fill="#f3f7ff"/>
-   <g transform="rotate(-12 300 280)"><rect x="150" y="270" width="230" height="12" rx="6" fill="#c3ccd8"/><circle cx="400" cy="276" r="30" fill="#cfdffe" stroke="#c3ccd8" stroke-width="8"/><circle cx="392" cy="268" r="9" fill="#ffffff" opacity=".8"/></g>
-   <g transform="rotate(-12 300 330)"><rect x="140" y="325" width="260" height="10" rx="5" fill="#62748e"/><path d="M400 330q30-6 34-30" fill="none" stroke="#62748e" stroke-width="6" stroke-linecap="round"/></g>
-   <g transform="rotate(8 300 220)"><rect x="160" y="210" width="220" height="10" rx="5" fill="#c3ccd8"/><path d="M380 215l40-8M380 215l40 10" stroke="#c3ccd8" stroke-width="6" stroke-linecap="round"/></g>
-   <rect x="440" y="330" width="60" height="22" rx="11" fill="#ffffff" stroke="#cfdffe" stroke-width="3"/><rect x="440" y="300" width="60" height="22" rx="11" fill="#ffffff" stroke="#cfdffe" stroke-width="3"/>
-   <path d="M110 200l14 120h50l14-120z" fill="#a9c5fd" opacity=".8"/><ellipse cx="149" cy="200" rx="39" ry="10" fill="#cfdffe"/>
-   <path transform="translate(500 100) scale(1.5)" opacity="1" fill="#155dfc" d="M0-10C1.6-2.4 2.4-1.6 10 0 2.4 1.6 1.6 2.4 0 10-1.6 2.4-2.4 1.6-10 0-2.4-1.6-1.6-2.4 0-10Z"/></svg>
