@@ -1,8 +1,8 @@
 'use client';
 
 import { CheckIcon, EnvelopeIcon, FirstAidKitIcon, LinkedinLogoIcon, PhoneIcon, PlayIcon, ShieldCheckIcon, SmileyIcon, SparkleIcon, SunIcon, TwitterLogoIcon, XIcon, ArrowRightIcon } from '@phosphor-icons/react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Fragment, useEffect, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { ABOUT, CONTACT, HERO, MISSION, SERVICES, TEAM } from '../lib/content';
 import { ArrowButton, btn, Counter, Eyebrow, H2, Marquee } from './ui';
 import { CurtainImage, ExpandOnScroll, Reveal, RevealGroup, ScrollHighlight, SplitHeading } from './motion';
@@ -140,30 +140,16 @@ export function Services() {
   }, [video]);
 
   return (
-    <section id="servicii" className="relative overflow-hidden bg-gradient-to-b from-primary/10 to-background py-20 md:py-24 lg:py-32">
+    <section id="servicii" className="relative overflow-clip bg-gradient-to-b from-primary/10 to-background py-20 md:py-24 lg:py-32">
       <div className="container mx-auto">
-        <div className="space-y-8 text-center">
-          <div className="space-y-4">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
             <Reveal><Eyebrow>{SERVICES.eyebrow}</Eyebrow></Reveal>
-            <SplitHeading text={SERVICES.title} className={`mx-auto max-w-3xl ${H2}`} />
+            <SplitHeading text={SERVICES.title} className={`mt-4 max-w-2xl ${H2}`} />
           </div>
-          <Reveal delay={0.2}><ArrowButton href="#despre">{SERVICES.cta}</ArrowButton></Reveal>
+          <Reveal delay={0.2} className="shrink-0"><ArrowButton href="#despre">{SERVICES.cta}</ArrowButton></Reveal>
         </div>
-        <RevealGroup className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3" itemClassName="h-full" stagger={0.08} y={56}>
-          {SERVICES.items.map((s) => {
-            const Icon = ICONS[s.icon];
-            return (
-              <div key={s.title} className="group h-full rounded-2xl bg-background p-8 transition-all duration-normal hover:shadow-lg">
-                <Icon size={40} className="mb-6 text-primary" aria-hidden />
-                <h3 className="mb-3 font-heading text-3xl text-foreground">{s.title}</h3>
-                <p className="mb-6 mt-16 font-body text-base text-foreground/70">{s.text}</p>
-                <a className="inline-flex items-center gap-2 font-body text-sm font-medium text-primary transition-all duration-fast hover:text-primary-dark group-hover:gap-3" href="#programare">
-                  {SERVICES.link}<ArrowRightIcon size={16} weight="bold" aria-hidden />
-                </a>
-              </div>
-            );
-          })}
-        </RevealGroup>
+        <ServicesShowcase />
         <div className="mt-16 lg:mt-20">
           <ExpandOnScroll className="aspect-4/3 md:aspect-video" background={<img className="h-full w-full object-cover" src={SERVICES.video.image} alt={SERVICES.video.alt} loading="lazy" />}>
             <div className="absolute inset-0 bg-black/50" />
@@ -191,6 +177,91 @@ export function Services() {
         )}
       </AnimatePresence>
     </section>
+  );
+}
+
+/* Servicii: imagine fixă (sticky) care se schimbă cu cortină + listă numerotată activată de scroll */
+function ServicesShowcase() {
+  const [active, setActive] = useState(0);
+  const items = SERVICES.items;
+  const total = String(items.length).padStart(2, '0');
+  return (
+    <div className="mt-16 grid grid-cols-1 gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-16">
+      {/* imaginea fixă (doar desktop) */}
+      <div className="hidden lg:col-span-5 lg:block">
+        <div className="sticky top-32 h-[min(70vh,640px)] overflow-hidden rounded-3xl bg-primary">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={active}
+              className="absolute inset-0"
+              initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+              animate={{ clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 0.9, ease: [0.77, 0, 0.175, 1] } }}
+              exit={{ opacity: 0, transition: { delay: 0.9, duration: 0.01 } }}
+            >
+              <motion.img className="h-full w-full object-cover" src={items[active].image} alt={items[active].title} initial={{ scale: 1.25 }} animate={{ scale: 1, transition: { duration: 1.4, ease: [0.16, 1, 0.3, 1] } }} />
+            </motion.div>
+          </AnimatePresence>
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-slate-950/70 via-slate-950/0 to-slate-950/0" />
+          <div className="absolute bottom-0 left-0 right-0 z-[2] flex items-end justify-between p-8">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={active} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+                <div className="font-heading text-7xl leading-none text-white">{String(active + 1).padStart(2, '0')}</div>
+                <div className="mt-2 font-body text-sm text-white/80">{items[active].title}</div>
+              </motion.div>
+            </AnimatePresence>
+            <div className="font-ui text-sm font-medium text-white/70">/ {total}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* lista */}
+      <ol className="lg:col-span-7">
+        {items.map((s, i) => (
+          <ServiceRow key={s.title} index={i} item={s} active={active === i} onActive={() => setActive(i)} />
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function ServiceRow({ index, item, active, onActive }: { index: number; item: (typeof SERVICES.items)[number]; active: boolean; onActive: () => void }) {
+  const ref = useRef<HTMLLIElement>(null);
+  // devine activ când rândul trece prin banda din mijlocul ecranului
+  const inBand = useInView(ref, { margin: '-45% 0px -45% 0px' });
+  useEffect(() => { if (inBand) onActive(); }, [inBand]); // eslint-disable-line react-hooks/exhaustive-deps
+  const Icon = ICONS[item.icon];
+  return (
+    <motion.li
+      ref={ref}
+      onMouseEnter={onActive}
+      className="group relative border-t border-foreground/10 py-8 last:border-b lg:py-10"
+      initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {/* linia albastră care se „umple” pe rândul activ */}
+      <span aria-hidden className={`absolute -top-px left-0 h-0.5 w-full origin-left bg-primary transition-transform duration-700 ease-out ${active ? 'scale-x-100' : 'scale-x-0'}`} />
+      <div className="flex gap-6 md:gap-10">
+        <span className={`pt-2 font-ui text-sm font-semibold tabular-nums transition-colors duration-500 ${active ? 'text-primary' : 'text-foreground/30'}`}>{String(index + 1).padStart(2, '0')}</span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className={`font-heading text-3xl leading-tight transition-colors duration-500 md:text-4xl lg:text-5xl ${active ? 'text-foreground' : 'text-foreground/35'}`}>{item.title}</h3>
+            <span className={`mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${active ? 'border-primary bg-primary text-white' : 'border-foreground/15 text-foreground/40'}`}>
+              <Icon size={22} aria-hidden />
+            </span>
+          </div>
+          {/* înălțime fixă (fără colaps), ca activarea la scroll să nu „sară” */}
+          <div className={`transition-opacity duration-500 ${active ? 'opacity-100' : 'opacity-100 lg:opacity-40'}`}>
+            <div>
+              <p className="mt-4 max-w-lg font-body text-base leading-relaxed text-foreground/70">{item.text}</p>
+              <a className="mt-4 inline-flex items-center gap-2 font-body text-sm font-medium text-primary transition-all duration-fast hover:gap-3 hover:text-primary-dark" href="#programare">
+                {SERVICES.link}<ArrowRightIcon size={16} weight="bold" aria-hidden />
+              </a>
+              {/* pe mobil fiecare serviciu își are poza */}
+              <CurtainImage src={item.image} alt={item.title} className="mt-6 aspect-16/10 rounded-2xl lg:hidden" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.li>
   );
 }
 

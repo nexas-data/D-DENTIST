@@ -22,12 +22,12 @@ export const SOCIAL = {
 export const HOURS = [CONTACT.weekdayHours, 'Sâmbătă: 9:00 – 14:00', 'Duminică: Închis'];
 
 export const SERVICE_ITEMS = [
-  { title: 'Stomatologie estetică', icon: 'sparkle', text: 'Transformă-ți zâmbetul cu fațete, bonding și reabilitări estetice create special pentru tine.' },
-  { title: 'Implanturi dentare', icon: 'kit', text: 'Soluție permanentă de înlocuire a dinților, care arată, se simte și funcționează ca dinții naturali.' },
-  { title: 'Urgențe stomatologice', icon: 'kit', text: 'Ajutor rapid în urgențe dentare: dureri puternice, dinți fracturați și alte probleme urgente.' },
-  { title: 'Ortodonție', icon: 'smiley', text: 'Îndreaptă-ți dinții cu aparate dentare moderne sau alignere transparente, pentru un zâmbet perfect și sănătos.' },
-  { title: 'Prevenție', icon: 'shield', text: 'Igienizări, controale și screeninguri regulate care îți păstrează zâmbetul sănătos și previn problemele viitoare.' },
-  { title: 'Albire dentară', icon: 'sun', text: 'Tratamente profesionale de albire pentru un zâmbet mai luminos și mai încrezător, într-o singură vizită.' },
+  { title: 'Stomatologie estetică', image: 'images/hero/home-marquee/02.jpg', icon: 'sparkle', text: 'Transformă-ți zâmbetul cu fațete, bonding și reabilitări estetice create special pentru tine.' },
+  { title: 'Implanturi dentare', image: 'images/clinic/white-tablet-computer.jpg', icon: 'kit', text: 'Soluție permanentă de înlocuire a dinților, care arată, se simte și funcționează ca dinții naturali.' },
+  { title: 'Urgențe stomatologice', image: 'images/hero/home-marquee/01.jpg', icon: 'kit', text: 'Ajutor rapid în urgențe dentare: dureri puternice, dinți fracturați și alte probleme urgente.' },
+  { title: 'Ortodonție', image: 'images/hero/home-marquee/03.jpg', icon: 'smiley', text: 'Îndreaptă-ți dinții cu aparate dentare moderne sau alignere transparente, pentru un zâmbet perfect și sănătos.' },
+  { title: 'Prevenție', image: 'images/blog/healthy-teeth.jpg', icon: 'shield', text: 'Igienizări, controale și screeninguri regulate care îți păstrează zâmbetul sănătos și previn problemele viitoare.' },
+  { title: 'Albire dentară', image: 'images/comparisons/compare-after.jpg', icon: 'sun', text: 'Tratamente profesionale de albire pentru un zâmbet mai luminos și mai încrezător, într-o singură vizită.' },
 ] as const;
 
 export const NAV = {

@@ -53,6 +53,10 @@ Preluate ca idee din șablonul Klaas (Webflow) și adaptate la D DENT:
 - **Apariții în cascadă**: cardurile de servicii, prețuri, blog, FAQ și testimoniale apar unul după altul (`RevealGroup`).
 - **Hover pe echipă**: eticheta cu numele medicului devine albastră.
 
+**Secțiunea Servicii** (refăcută): pe desktop, o fotografie fixă (sticky) în stânga se schimbă cu efect de cortină, iar
+în dreapta serviciile sunt rânduri mari numerotate 01–06; rândul din mijlocul ecranului devine activ (și la hover).
+Pe mobil fiecare serviciu are fotografia lui. Pozele sunt în `SERVICE_ITEMS[].image` din `lib/content.ts`.
+
 Patru efecte mai neobișnuite:
 1. **Textul misiunii se „aprinde”** cuvânt cu cuvânt, legat de poziția scroll-ului (`ScrollHighlight`).
 2. **Banda video se lărgește** de la îngust la toată lățimea și colțurile se îndreaptă, cu parallax pe imagine (`ExpandOnScroll`).
