@@ -144,8 +144,8 @@ export const TESTIMONIALS = {
 };
 
 export const COMPARISON = {
-  before: { src: 'images/comparisons/compare-before.svg', alt: 'Înainte de tratamentul dentar' },
-  after: { src: 'images/comparisons/compare-after.svg', alt: 'După tratamentul dentar' },
+  before: { src: 'images/comparisons/compare-before.jpg', alt: 'Zâmbet înainte de albirea dentară' },
+  after: { src: 'images/comparisons/compare-after.jpg', alt: 'Zâmbet după albirea dentară' },
 };
 
 export const BOOKING = {

@@ -58,12 +58,13 @@ Ancore: `#acasa`, `#despre`, `#servicii`, `#echipa`, `#testimoniale`, `#programa
 | Programare | cabinetul (decupaj vertical) |
 | FAQ | unitul cu piese de mână (decupaj vertical) |
 | Blog | kit de igienă, radiografie, model dentar |
+| Slider înainte/după | `photos/zambet.jpg`: „după” = fotografia; „înainte” = aceeași fotografie cu dinții îngălbeniți automat (simulare, mască pe conturul gurii) |
 
 Pentru a schimba o fotografie: pune fișierul în `photos/` și editează lista `SLOTS` din `scripts/photos.py`
 (sursă, raport, centrul decupajului), apoi rulează scriptul.
 
 **Ilustrații vectoriale** (`node scripts/illustrations.mjs`) rămân doar unde nu există fotografie:
-portretele abstracte ale echipei și ale pacienților, slider-ul înainte/după, semnătura și logo-urile
+portretele abstracte ale echipei și ale pacienților, semnătura și logo-urile
 partenerilor. Scriptul sare peste sloturile care au deja `.jpg`. Nicio imagine nu provine din șablon.
 
 ## TODO de completat
@@ -79,7 +80,8 @@ grep -rn TODO lib components
 - **Nume medici**: DR1, DR2, DR3 sunt nume de test.
 - **Testimoniale**: DR4–DR7 și textele sunt de test — înlocuiește cu recenzii reale, cu acordul pacienților.
 - **Logo-uri parteneri**: 6 mărci generice „Partener” în banda de sub testimoniale.
-- **Fotografii echipă / înainte-după**: portretele abstracte și slider-ul ilustrat se înlocuiesc cu fotografii reale (cu acordul persoanelor).
+- **Fotografii echipă**: portretele abstracte se înlocuiesc cu fotografii reale ale medicilor.
+- **Înainte/după**: imaginea „înainte” e o simulare; ideal, un caz real al clinicii (cu acordul pacientului). Fotografia sursă are 827 px lățime — o versiune mai mare ar fi mai clară pe desktop.
 - **Video**: linkul videoclipului de prezentare (`SERVICES.video.url`).
 - **Formular programare** (`components/Sections2.tsx`): momentan afișează doar confirmarea; conectează-l la un backend / serviciu de email.
 - **Newsletter** (`components/Sections3.tsx`): conectează la Mailchimp / Brevo etc.

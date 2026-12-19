@@ -81,7 +81,7 @@ export function Comparison() {
             <img className="absolute inset-0 h-full w-full object-cover" src={COMPARISON.after.src} alt={COMPARISON.after.alt} draggable={false} loading="lazy" />
           </div>
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-            <img className="absolute inset-0 h-full w-full object-cover" src={COMPARISON.before.src} alt={COMPARISON.before.alt} draggable={false} loading="lazy" style={{ filter: 'sepia(0.4) saturate(1.5) hue-rotate(-10deg)' }} />
+            <img className="absolute inset-0 h-full w-full object-cover" src={COMPARISON.before.src} alt={COMPARISON.before.alt} draggable={false} loading="lazy" />
           </div>
           <div className="absolute bottom-0 top-0 w-0.5 bg-white shadow-xl transition-opacity" style={{ left: `${pos}%` }}>
             <div

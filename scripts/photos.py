@@ -40,3 +40,24 @@ for slot, src, width, ratio, cx, *rest in SLOTS:
     out.save(dst, 'JPEG', quality=80, optimize=True, progressive=True)
     (ROOT / 'public' / 'images' / f'{slot}.svg').unlink(missing_ok=True)
     print(f'{slot}.jpg  {out.size[0]}x{out.size[1]}  {dst.stat().st_size // 1024} KB')
+
+# ---- Slider înainte/după: aceeași fotografie; „înainte” are doar dinții îngălbeniți (simulare) ----
+from PIL import ImageChops, ImageDraw, ImageFilter
+
+smile = Image.open(ROOT / 'photos' / 'zambet.jpg').convert('RGB')
+_, S, V = smile.convert('HSV').split()
+teeth = ImageChops.multiply(Image.eval(S, lambda s: 255 if s < 95 else 0),   # puțin saturat
+                            Image.eval(V, lambda v: 255 if v > 105 else 0))  # luminos
+mouth = Image.new('L', smile.size, 0)  # conturul gurii deschise (coordonate în zambet.jpg, 827x429)
+ImageDraw.Draw(mouth).polygon([(282, 170), (330, 152), (430, 149), (530, 151), (562, 160), (545, 188),
+                               (505, 212), (430, 226), (352, 220), (306, 200)], fill=255)
+teeth = ImageChops.multiply(teeth, mouth).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.6))
+yellowed = Image.composite(ImageChops.multiply(smile, Image.new('RGB', smile.size, (240, 220, 168))), smile, teeth)
+
+w, h = smile.size
+cw = round(h * 16 / 9); x0 = (w - cw) // 2
+for name, img in (('compare-after', smile), ('compare-before', yellowed)):
+    dst = ROOT / 'public' / 'images' / 'comparisons' / f'{name}.jpg'
+    img.crop((x0, 0, x0 + cw, h)).save(dst, 'JPEG', quality=88, optimize=True, progressive=True)
+    (ROOT / 'public' / 'images' / 'comparisons' / f'{name}.svg').unlink(missing_ok=True)
+    print(f'comparisons/{name}.jpg  {cw}x{h}  {dst.stat().st_size // 1024} KB')
