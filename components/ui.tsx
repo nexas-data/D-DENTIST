@@ -37,9 +37,9 @@ export function Eyebrow({ children, className = '' }: { children: ReactNode; cla
 export const H2 = 'text-4xl md:text-5xl lg:text-6xl font-heading leading-tight md:leading-tight lg:leading-tight tracking-tight text-foreground';
 
 /** Contor animat 0 → valoare când intră în viewport (cerut explicit pentru statistici). */
-export function Counter({ value, suffix = '' }: { value: number; suffix?: string }) {
+export function Counter({ value, suffix = '', duration = 2.6 }: { value: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, { once: true, amount: 0.8 });
   const reduce = useReducedMotion();
   const [n, setN] = useState(value);
   const started = useRef(false);
@@ -47,9 +47,10 @@ export function Counter({ value, suffix = '' }: { value: number; suffix?: string
   useEffect(() => {
     if (!inView || started.current || reduce) return;
     started.current = true;
-    animate(0, value, { duration: 2, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setN(Math.round(v)) });
+    // creștere vizibilă: pornește ușor, urcă uniform și încetinește doar spre final
+    animate(0, value, { duration, delay: 0.2, ease: [0.45, 0.05, 0.25, 1], onUpdate: (v) => setN(Math.round(v)) });
   }, [inView, value, reduce]);
-  return <span ref={ref}>{n}{suffix}</span>;
+  return <span ref={ref} className="tabular-nums">{n}{suffix}</span>;
 }
 
 /** Marquee infinit (echivalent react-fast-marquee): două copii ale conținutului care se deplasează. */

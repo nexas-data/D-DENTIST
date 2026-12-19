@@ -5,7 +5,7 @@ import { useState, type FormEvent } from 'react';
 import { BLOG, CONTACT, CTA, FAQ, FOOTER, HOURS, PRICING, SERVICE_ITEMS, SOCIAL } from '../lib/content';
 import { Logo } from './Header';
 import { PhoneButton } from './Sections1';
-import { ArrowButton, btn, Eyebrow, H2 } from './ui';
+import { ArrowButton, btn, Counter, Eyebrow, H2 } from './ui';
 import { CurtainImage, Reveal, RevealGroup, SplitHeading } from './motion';
 
 /* 9. PREȚURI */
@@ -24,7 +24,7 @@ export function Pricing() {
                 <h3 className="font-heading text-2xl text-foreground">{p.name}</h3>
                 <p className="mt-1 font-body text-sm text-foreground-muted">{p.desc}</p>
                 <div className="mt-6 flex items-baseline gap-1">
-                  <span className="font-heading text-5xl text-foreground sm:text-6xl">{p.price}</span>
+                  <span className="font-heading text-5xl text-foreground sm:text-6xl"><Counter value={Number(p.price)} duration={2.2} /></span>
                   <span className="font-body text-sm text-foreground-muted">{PRICING.currency} {PRICING.per}</span>
                 </div>
               </div>
