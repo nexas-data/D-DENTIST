@@ -45,6 +45,22 @@ python3 scripts/patch-ovo.py Ovo-Regular.ttf app/fonts/ddent-serif.woff2  # rege
 
 Ancore: `#acasa`, `#despre`, `#servicii`, `#echipa`, `#testimoniale`, `#programare`, `#preturi`, `#blog`, `#faq`, `#contact`.
 
+## Animații la scroll (`components/motion.tsx`)
+
+Preluate ca idee din șablonul Klaas (Webflow) și adaptate la D DENT:
+- **Titluri cu mască**: fiecare titlu urcă cuvânt cu cuvânt dintr-o mască (`SplitHeading`); titlul din hero se animă la încărcare.
+- **Cortină + zoom pe imagini**: o cortină albastră se retrage, iar fotografia face zoom-out 1.3 → 1 (`CurtainImage`): misiune, despre noi, echipă, programare, FAQ, blog.
+- **Apariții în cascadă**: cardurile de servicii, prețuri, blog, FAQ și testimoniale apar unul după altul (`RevealGroup`).
+- **Hover pe echipă**: eticheta cu numele medicului devine albastră.
+
+Patru efecte mai neobișnuite:
+1. **Textul misiunii se „aprinde”** cuvânt cu cuvânt, legat de poziția scroll-ului (`ScrollHighlight`).
+2. **Banda video se lărgește** de la îngust la toată lățimea și colțurile se îndreaptă, cu parallax pe imagine (`ExpandOnScroll`).
+3. **Slider-ul înainte/după se mișcă singur** o dată când intră în ecran (stânga → dreapta → centru), ca invitație; se oprește la prima atingere.
+4. **Coloanele de testimoniale alunecă în sensuri opuse** la scroll (doar pe ecrane ≥ 1024 px).
+
+Toate respectă setarea „reduce motion” a sistemului (animațiile se dezactivează).
+
 ## Imagini (`public/images`)
 
 **Fotografii ale clinicii** (originalele în `photos/`, decupate și optimizate cu `python3 scripts/photos.py`):

@@ -6,6 +6,7 @@ import { BLOG, CONTACT, CTA, FAQ, FOOTER, HOURS, PRICING, SERVICE_ITEMS, SOCIAL 
 import { Logo } from './Header';
 import { PhoneButton } from './Sections1';
 import { ArrowButton, btn, Eyebrow, H2 } from './ui';
+import { CurtainImage, Reveal, RevealGroup, SplitHeading } from './motion';
 
 /* 9. PREȚURI */
 export function Pricing() {
@@ -13,12 +14,12 @@ export function Pricing() {
     <section id="preturi" className="relative overflow-hidden bg-background-secondary py-20 md:py-24 lg:py-32">
       <div className="container mx-auto">
         <div className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
-          <Eyebrow>{PRICING.eyebrow}</Eyebrow>
-          <h2 className={`mt-4 ${H2}`}>{PRICING.title}</h2>
+          <Reveal><Eyebrow>{PRICING.eyebrow}</Eyebrow></Reveal>
+          <SplitHeading text={PRICING.title} className={`mt-4 ${H2}`} />
         </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <RevealGroup className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8" itemClassName="h-full" stagger={0.12} y={70}>
           {PRICING.plans.map((p) => (
-            <div key={p.name} className="relative flex flex-col rounded-2xl border border-border bg-background p-6 transition-all duration-normal hover:border-primary/50 hover:shadow-md sm:p-8">
+            <div key={p.name} className="relative flex h-full flex-col rounded-2xl border border-border bg-background p-6 transition-all duration-normal hover:border-primary/50 hover:shadow-md sm:p-8">
               <div className="mb-6">
                 <h3 className="font-heading text-2xl text-foreground">{p.name}</h3>
                 <p className="mt-1 font-body text-sm text-foreground-muted">{p.desc}</p>
@@ -43,13 +44,13 @@ export function Pricing() {
               <p className="mt-4 font-body text-xs italic text-foreground-muted">{PRICING.terms}</p>
             </div>
           ))}
-        </div>
-        <div className="mt-6 rounded-lg bg-slate-950 p-4 text-center">
+        </RevealGroup>
+        <Reveal className="mt-6 rounded-lg bg-slate-950 p-4 text-center" y={20}>
           <p className="text-center font-body text-sm text-white">
             {PRICING.custom}{' '}
             <a className="text-primary-light hover:underline" href="#contact">{PRICING.customLink}</a>
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -62,16 +63,16 @@ export function Blog() {
       <div className="container mx-auto">
         <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-16">
           <div>
-            <Eyebrow>{BLOG.eyebrow}</Eyebrow>
-            <h2 className={`mt-4 ${H2}`}>{BLOG.title}</h2>
+            <Reveal><Eyebrow>{BLOG.eyebrow}</Eyebrow></Reveal>
+            <SplitHeading text={BLOG.title} className={`mt-4 ${H2}`} />
           </div>
           <div className="hidden shrink-0 sm:block"><ArrowButton href="#blog">{BLOG.cta}</ArrowButton></div>
         </div>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {BLOG.posts.map((b) => (
-            <article key={b.title} className="group flex flex-col overflow-hidden rounded-2xl bg-background transition-all duration-normal hover:shadow-md">
+        <RevealGroup className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" itemClassName="h-full" stagger={0.12}>
+          {BLOG.posts.map((b, i) => (
+            <article key={b.title} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-background transition-all duration-normal hover:shadow-md">
               <a className="relative block aspect-16/10 overflow-hidden" href="#blog" aria-label={b.title}>
-                <img className="absolute inset-0 h-full w-full object-cover transition-transform duration-normal group-hover:scale-105" src={b.image} alt={b.title} loading="lazy" />
+                <CurtainImage src={b.image} alt={b.title} delay={0.1 + i * 0.12} className="!absolute inset-0" imgClassName="transition-transform duration-500 group-hover:scale-105" />
               </a>
               <div className="flex grow flex-col p-5 sm:p-6">
                 <div className="mb-3 flex items-center gap-3 font-body text-xs font-medium uppercase text-primary">
@@ -84,7 +85,7 @@ export function Blog() {
               </div>
             </article>
           ))}
-        </div>
+        </RevealGroup>
         <div className="mt-10 text-center sm:hidden"><ArrowButton href="#blog">{BLOG.cta}</ArrowButton></div>
       </div>
     </section>
@@ -98,15 +99,13 @@ export function Faq() {
     <section id="faq" className="relative overflow-hidden bg-background-secondary pb-20 pt-20 md:pb-24 md:pt-24 lg:pb-32 lg:pt-32">
       <div className="container mx-auto">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="relative order-2 h-[400px] overflow-hidden rounded-2xl lg:order-1 lg:h-auto">
-            <img className="absolute inset-0 h-full w-full object-cover" src={FAQ.image.src} alt={FAQ.image.alt} loading="lazy" />
-          </div>
+          <CurtainImage src={FAQ.image.src} alt={FAQ.image.alt} from="bottom" className="order-2 h-[400px] rounded-2xl lg:order-1 lg:h-auto" />
           <div className="order-1 lg:order-2">
             <div className="mb-8 lg:mb-10">
-              <Eyebrow>{FAQ.eyebrow}</Eyebrow>
-              <h2 className={`mt-4 ${H2}`}>{FAQ.title}</h2>
+              <Reveal><Eyebrow>{FAQ.eyebrow}</Eyebrow></Reveal>
+              <SplitHeading text={FAQ.title} className={`mt-4 ${H2}`} />
             </div>
-            <div className="space-y-3">
+            <RevealGroup className="space-y-3" stagger={0.08} y={24}>
               {FAQ.items.map((f, i) => {
                 const isOpen = open === i;
                 return (
@@ -125,7 +124,7 @@ export function Faq() {
                   </div>
                 );
               })}
-            </div>
+            </RevealGroup>
           </div>
         </div>
       </div>
@@ -145,13 +144,13 @@ export function Cta() {
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10"><SparkleIcon size={16} weight="fill" aria-hidden /></div>
                 {CTA.eyebrow}
               </div>
-              <h2 className={`mx-auto max-w-3xl ${H2}`}>{CTA.title}</h2>
-              <p className="mx-auto max-w-2xl font-body text-lg leading-relaxed text-foreground-muted">{CTA.text}</p>
+              <SplitHeading text={CTA.title} className={`mx-auto max-w-3xl ${H2}`} />
+              <Reveal delay={0.2}><p className="mx-auto max-w-2xl font-body text-lg leading-relaxed text-foreground-muted">{CTA.text}</p></Reveal>
             </div>
-            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Reveal delay={0.3} className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <ArrowButton href="#programare">{CTA.button}</ArrowButton>
               <PhoneButton />
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

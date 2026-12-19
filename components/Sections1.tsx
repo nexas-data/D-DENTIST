@@ -2,9 +2,10 @@
 
 import { CheckIcon, EnvelopeIcon, FirstAidKitIcon, LinkedinLogoIcon, PhoneIcon, PlayIcon, ShieldCheckIcon, SmileyIcon, SparkleIcon, SunIcon, TwitterLogoIcon, XIcon, ArrowRightIcon } from '@phosphor-icons/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { ABOUT, CONTACT, HERO, MISSION, SERVICES, TEAM } from '../lib/content';
 import { ArrowButton, btn, Counter, Eyebrow, H2, Marquee } from './ui';
+import { CurtainImage, ExpandOnScroll, Reveal, RevealGroup, ScrollHighlight, SplitHeading } from './motion';
 
 const CURVE = 'polygon(0% 0%, 10% 3%, 20% 5%, 30% 6.5%, 40% 7.5%, 50% 8%, 60% 7.5%, 70% 6.5%, 80% 5%, 90% 3%, 100% 0%, 100% 100%, 90% 97%, 80% 95%, 70% 93.5%, 60% 92.5%, 50% 92%, 40% 92.5%, 30% 93.5%, 20% 95%, 10% 97%, 0% 100%)';
 
@@ -30,9 +31,7 @@ export function Hero() {
               </div>
               {HERO.eyebrow}
             </div>
-            <h1 className="mx-auto max-w-3xl font-heading text-5xl leading-tight tracking-tight text-foreground md:text-7xl md:leading-tight lg:text-8xl lg:leading-tight">
-              {HERO.title}
-            </h1>
+            <SplitHeading as="h1" onLoad delay={0.2} text={HERO.title} className="mx-auto max-w-3xl font-heading text-5xl leading-tight tracking-tight text-foreground md:text-7xl md:leading-tight lg:text-8xl lg:leading-tight" />
             <p className="mx-auto max-w-2xl font-body text-lg text-foreground/70">{HERO.subtitle}</p>
           </div>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -57,10 +56,10 @@ export function Hero() {
       <div className="container mx-auto mt-24">
         <div className="space-y-20 text-center md:space-y-24">
           <div>
-            <Eyebrow>{MISSION.eyebrow}</Eyebrow>
-            <h2 className="mx-auto mt-4 max-w-4xl font-heading text-4xl leading-tight tracking-tight text-foreground md:text-5xl md:leading-tight lg:text-6xl lg:leading-tight">{MISSION.text}</h2>
+            <Reveal><Eyebrow>{MISSION.eyebrow}</Eyebrow></Reveal>
+            <ScrollHighlight text={MISSION.text} className="mx-auto mt-4 max-w-4xl font-heading text-4xl leading-tight tracking-tight text-foreground md:text-5xl md:leading-tight lg:text-6xl lg:leading-tight" />
           </div>
-          <div className="relative flex flex-col items-center">
+          <Reveal className="relative flex flex-col items-center">
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
               <img className="-rotate-3" src={MISSION.signature} alt="" width={400} height={200} />
             </div>
@@ -69,12 +68,10 @@ export function Hero() {
             </div>
             <div className="relative z-10 font-heading text-2xl text-foreground">{MISSION.name}</div>
             <div className="relative z-10 mt-2 font-body text-base text-foreground/70">{MISSION.role}</div>
-          </div>
+          </Reveal>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {MISSION.images.map((im) => (
-              <div key={im.src} className="relative aspect-4/3 overflow-hidden rounded-xl">
-                <img className="absolute inset-0 h-full w-full object-cover" src={im.src} alt={im.alt} loading="lazy" />
-              </div>
+            {MISSION.images.map((im, i) => (
+              <CurtainImage key={im.src} src={im.src} alt={im.alt} delay={i * 0.15} className="aspect-4/3 rounded-xl" />
             ))}
           </div>
         </div>
@@ -97,23 +94,23 @@ export function About() {
     <section id="despre" className="relative overflow-hidden bg-background py-20 md:py-24 lg:py-32">
       <div className="container mx-auto">
         <div>
-          <Eyebrow>{ABOUT.eyebrow}</Eyebrow>
-          <h2 className={`mt-4 ${H2}`}>{ABOUT.title}</h2>
+          <Reveal><Eyebrow>{ABOUT.eyebrow}</Eyebrow></Reveal>
+          <SplitHeading text={ABOUT.title} className={`mt-4 ${H2}`} />
         </div>
         <div className="mt-16 grid grid-cols-1 gap-12 lg:mt-20 lg:grid-cols-5 lg:gap-16">
           <div className="space-y-16 lg:col-span-3">
-            <div className="space-y-6">
+            <RevealGroup className="space-y-6" y={24}>
               {ABOUT.paragraphs.map((p) => <p key={p} className="font-body text-base leading-relaxed text-foreground/70">{p}</p>)}
-            </div>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            </RevealGroup>
+            <RevealGroup as="ul" itemAs="li" className="grid grid-cols-1 gap-3 sm:grid-cols-2" itemClassName="flex items-center gap-3" stagger={0.07} y={16}>
               {ABOUT.points.map((pt) => (
-                <li key={pt} className="flex items-center gap-3">
+                <Fragment key={pt}>
                   <CheckIcon size={20} className="shrink-0 text-primary" aria-hidden />
                   <span className="font-body text-base font-medium text-foreground">{pt}</span>
-                </li>
+                </Fragment>
               ))}
-            </ul>
-            <ArrowButton href="#servicii">{ABOUT.cta}</ArrowButton>
+            </RevealGroup>
+            <Reveal><ArrowButton href="#servicii">{ABOUT.cta}</ArrowButton></Reveal>
             <div className="h-px bg-foreground/10" />
             <div className="grid grid-cols-2 gap-12 sm:grid-cols-3">
               {ABOUT.stats.map((s) => (
@@ -124,9 +121,7 @@ export function About() {
               ))}
             </div>
           </div>
-          <div className="relative h-full min-h-[400px] overflow-hidden rounded-2xl lg:col-span-2 lg:min-h-0">
-            <img className="absolute inset-0 h-full w-full object-cover" src={ABOUT.image.src} alt={ABOUT.image.alt} loading="lazy" />
-          </div>
+          <CurtainImage src={ABOUT.image.src} alt={ABOUT.image.alt} from="bottom" className="h-full min-h-[400px] rounded-2xl lg:col-span-2 lg:min-h-0" />
         </div>
       </div>
     </section>
@@ -149,16 +144,16 @@ export function Services() {
       <div className="container mx-auto">
         <div className="space-y-8 text-center">
           <div className="space-y-4">
-            <Eyebrow>{SERVICES.eyebrow}</Eyebrow>
-            <h2 className={`mx-auto max-w-3xl ${H2}`}>{SERVICES.title}</h2>
+            <Reveal><Eyebrow>{SERVICES.eyebrow}</Eyebrow></Reveal>
+            <SplitHeading text={SERVICES.title} className={`mx-auto max-w-3xl ${H2}`} />
           </div>
-          <ArrowButton href="#despre">{SERVICES.cta}</ArrowButton>
+          <Reveal delay={0.2}><ArrowButton href="#despre">{SERVICES.cta}</ArrowButton></Reveal>
         </div>
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        <RevealGroup className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3" itemClassName="h-full" stagger={0.08} y={56}>
           {SERVICES.items.map((s) => {
             const Icon = ICONS[s.icon];
             return (
-              <div key={s.title} className="group rounded-2xl bg-background p-8 transition-all duration-normal hover:shadow-lg">
+              <div key={s.title} className="group h-full rounded-2xl bg-background p-8 transition-all duration-normal hover:shadow-lg">
                 <Icon size={40} className="mb-6 text-primary" aria-hidden />
                 <h3 className="mb-3 font-heading text-3xl text-foreground">{s.title}</h3>
                 <p className="mb-6 mt-16 font-body text-base text-foreground/70">{s.text}</p>
@@ -168,18 +163,17 @@ export function Services() {
               </div>
             );
           })}
-        </div>
+        </RevealGroup>
         <div className="mt-16 lg:mt-20">
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl md:aspect-video">
-            <img className="absolute inset-0 h-full w-full object-cover" src={SERVICES.video.image} alt={SERVICES.video.alt} loading="lazy" />
+          <ExpandOnScroll className="aspect-4/3 md:aspect-video" background={<img className="h-full w-full object-cover" src={SERVICES.video.image} alt={SERVICES.video.alt} loading="lazy" />}>
             <div className="absolute inset-0 bg-black/50" />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 md:gap-6 md:p-12">
-              <h2 className="text-center font-heading text-3xl text-white sm:text-4xl md:text-5xl lg:text-6xl">{SERVICES.video.title}</h2>
+              <SplitHeading text={SERVICES.video.title} className="text-center font-heading text-3xl text-white sm:text-4xl md:text-5xl lg:text-6xl" />
               <button onClick={() => setVideo(true)} className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/20 backdrop-blur-sm transition-all duration-normal hover:scale-110 hover:bg-white/30 md:h-20 md:w-20" aria-label="Pornește videoclipul">
                 <PlayIcon size={28} weight="fill" className="text-white" aria-hidden />
               </button>
             </div>
-          </div>
+          </ExpandOnScroll>
         </div>
       </div>
       <AnimatePresence>
@@ -207,16 +201,17 @@ export function Team() {
       <div className="container mx-auto">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
-            <Eyebrow>{TEAM.eyebrow}</Eyebrow>
-            <h2 className={`mt-4 max-w-xl ${H2}`}>{TEAM.title}</h2>
+            <Reveal><Eyebrow>{TEAM.eyebrow}</Eyebrow></Reveal>
+            <SplitHeading text={TEAM.title} className={`mt-4 max-w-xl ${H2}`} />
           </div>
           <ArrowButton href="#echipa" className="shrink-0 self-start md:self-auto">{TEAM.cta}</ArrowButton>
         </div>
         <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-20 lg:grid-cols-3">
-          {TEAM.members.map((m) => (
+          {TEAM.members.map((m, i) => (
             <div key={m.name} className="group relative aspect-3/4 overflow-hidden rounded-2xl">
-              <img className="absolute inset-0 h-full w-full object-cover transition-transform duration-normal group-hover:scale-105" src={m.image} alt={m.name} loading="lazy" />
-              <div className="absolute bottom-2 left-2 right-2 rounded-xl bg-white p-6">
+              <CurtainImage src={m.image} alt={m.name} delay={i * 0.12} from="bottom" className="!absolute inset-0" imgClassName="transition-transform duration-500 group-hover:scale-105" />
+              {/* la hover, eticheta devine albastră (idee din Klaas) */}
+              <div className="absolute bottom-2 left-2 right-2 z-[2] rounded-xl bg-white p-6 transition-colors duration-300 group-hover:bg-primary [&_h3]:transition-colors [&_p]:transition-colors group-hover:[&_a]:text-white group-hover:[&_h3]:text-white group-hover:[&_p]:text-white/80">
                 <div className="flex items-end justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate font-heading text-xl text-foreground md:text-2xl">{m.name}</h3>

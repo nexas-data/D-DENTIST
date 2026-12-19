@@ -1,10 +1,11 @@
 'use client';
 
 import { CalendarBlankIcon, ChatTextIcon, ClockIcon, EnvelopeIcon, PhoneIcon, QuotesIcon, UserIcon } from '@phosphor-icons/react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { AnimatePresence, animate, motion, useInView, useReducedMotion, type AnimationPlaybackControls } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { BOOKING, COMPARISON, SERVICE_ITEMS, TESTIMONIALS } from '../lib/content';
 import { ArrowButton, btn, Eyebrow, H2, Marquee } from './ui';
+import { CurtainImage, ParallaxColumn, Reveal, RevealGroup, SplitHeading } from './motion';
 
 /* 7. TESTIMONIALE (grilă în două coloane decalate, ca în șablon) + bandă logo-uri */
 export function Testimonials() {
@@ -14,7 +15,9 @@ export function Testimonials() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="order-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:order-1">
             {TESTIMONIALS.columns.map((col, ci) => (
-              <div key={ci} className={`space-y-4 ${ci === 1 ? 'sm:mt-8' : ''}`}>
+              // coloanele alunecă în sensuri opuse la scroll (doar pe ecrane late)
+              <ParallaxColumn key={ci} distance={ci === 0 ? 50 : -50} className={ci === 1 ? 'sm:mt-8' : ''}>
+              <RevealGroup className="space-y-4" stagger={0.12}>
                 {col.map((t) => (
                   <figure key={t.name} className="rounded-2xl bg-background p-8">
                     <QuotesIcon size={32} weight="fill" className="text-primary" aria-hidden />
@@ -30,16 +33,17 @@ export function Testimonials() {
                     </figcaption>
                   </figure>
                 ))}
-              </div>
+              </RevealGroup>
+              </ParallaxColumn>
             ))}
           </div>
           <div className="order-1 space-y-6 lg:order-2">
             <div className="space-y-4">
-              <Eyebrow>{TESTIMONIALS.eyebrow}</Eyebrow>
-              <h2 className={`max-w-xl ${H2}`}>{TESTIMONIALS.title}</h2>
-              <p className="max-w-md font-body text-base leading-relaxed text-foreground/70">{TESTIMONIALS.text}</p>
+              <Reveal><Eyebrow>{TESTIMONIALS.eyebrow}</Eyebrow></Reveal>
+              <SplitHeading text={TESTIMONIALS.title} className={`max-w-xl ${H2}`} />
+              <Reveal delay={0.15}><p className="max-w-md font-body text-base leading-relaxed text-foreground/70">{TESTIMONIALS.text}</p></Reveal>
             </div>
-            <ArrowButton href="#testimoniale">{TESTIMONIALS.cta}</ArrowButton>
+            <Reveal delay={0.25}><ArrowButton href="#testimoniale">{TESTIMONIALS.cta}</ArrowButton></Reveal>
           </div>
         </div>
         <div className="mt-16 md:mt-20 lg:mt-24">
@@ -62,6 +66,17 @@ export function Comparison() {
   const [pos, setPos] = useState(50);
   const ref = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  // la prima apariție, mânerul alunecă singur stânga-dreapta, ca să invite la interacțiune
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reduce = useReducedMotion();
+  const sweep = useRef<AnimationPlaybackControls | null>(null);
+  const touched = useRef(false);
+  useEffect(() => {
+    if (!inView || reduce || touched.current) return;
+    sweep.current = animate(50, [50, 18, 82, 50], { duration: 2.8, ease: 'easeInOut', times: [0, 0.3, 0.75, 1], delay: 0.3, onUpdate: (v) => setPos(v) });
+    return () => sweep.current?.stop();
+  }, [inView, reduce]);
+  const stopSweep = () => { touched.current = true; sweep.current?.stop(); };
   const move = useCallback((clientX: number) => {
     const r = ref.current?.getBoundingClientRect(); if (!r) return;
     setPos(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)));
@@ -72,8 +87,8 @@ export function Comparison() {
         <div
           ref={ref}
           className="relative aspect-square w-full cursor-col-resize select-none overflow-hidden rounded-2xl touch-pan-y md:aspect-video"
-          onPointerDown={(e) => { dragging.current = true; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); move(e.clientX); }}
-          onPointerMove={(e) => { if (dragging.current || e.pointerType === 'mouse') move(e.clientX); }}
+          onPointerDown={(e) => { stopSweep(); dragging.current = true; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); move(e.clientX); }}
+          onPointerMove={(e) => { if (dragging.current || e.pointerType === 'mouse') { stopSweep(); move(e.clientX); } }}
           onPointerUp={() => { dragging.current = false; }}
           onPointerCancel={() => { dragging.current = false; }}
         >
@@ -86,7 +101,7 @@ export function Comparison() {
           <div className="absolute bottom-0 top-0 w-0.5 bg-white shadow-xl transition-opacity" style={{ left: `${pos}%` }}>
             <div
               role="slider" tabIndex={0} aria-label="Compară înainte și după" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pos)}
-              onKeyDown={(e) => { if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 5)); if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5)); }}
+              onKeyDown={(e) => { stopSweep(); if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 5)); if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5)); }}
               className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-2xl transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div className="flex gap-1.5"><div className="h-5 w-0.5 rounded-full bg-primary" /><div className="h-5 w-0.5 rounded-full bg-primary" /></div>
@@ -133,14 +148,14 @@ export function Booking() {
       <div className="container mx-auto">
         <div className="mb-12 flex flex-col justify-between gap-4 lg:mb-16 lg:flex-row lg:items-end">
           <div>
-            <Eyebrow>{BOOKING.eyebrow}</Eyebrow>
-            <h2 className={`mt-4 max-w-md ${H2}`}>{BOOKING.title}</h2>
+            <Reveal><Eyebrow>{BOOKING.eyebrow}</Eyebrow></Reveal>
+            <SplitHeading text={BOOKING.title} className={`mt-4 max-w-md ${H2}`} />
           </div>
-          <p className="max-w-md font-body text-base leading-relaxed text-foreground/70">{BOOKING.text}</p>
+          <Reveal delay={0.15}><p className="max-w-md font-body text-base leading-relaxed text-foreground/70">{BOOKING.text}</p></Reveal>
         </div>
         <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-0">
           <div className="relative z-10 order-2 mx-4 -mt-16 flex items-center sm:mx-6 sm:-mt-24 lg:order-1 lg:-mr-12 lg:mx-0 lg:mt-0 lg:py-8">
-            <div className="w-full rounded-2xl border border-foreground/5 bg-background p-6 sm:p-8 lg:p-10">
+            <Reveal className="w-full rounded-2xl border border-foreground/5 bg-background p-6 sm:p-8 lg:p-10" y={60} delay={0.2}>
               <form className="space-y-5" onSubmit={onSubmit} aria-label="Formular de programare">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field id="name" label={L.name} icon={<UserIcon size={16} aria-hidden />}>
@@ -186,11 +201,9 @@ export function Booking() {
                   )}
                 </AnimatePresence>
               </form>
-            </div>
+            </Reveal>
           </div>
-          <div className="relative order-1 h-[300px] overflow-hidden rounded-2xl sm:h-[400px] lg:order-2 lg:-my-2 lg:h-auto">
-            <img className="absolute inset-0 h-full w-full object-cover" src={BOOKING.image.src} alt={BOOKING.image.alt} loading="lazy" />
-          </div>
+          <CurtainImage src={BOOKING.image.src} alt={BOOKING.image.alt} className="order-1 h-[300px] rounded-2xl sm:h-[400px] lg:order-2 lg:-my-2 lg:h-auto" />
         </div>
       </div>
     </section>
