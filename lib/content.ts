@@ -146,6 +146,8 @@ export const TESTIMONIALS = {
 export const COMPARISON = {
   before: { src: 'images/comparisons/compare-before.jpg', alt: 'Zâmbet înainte de albirea dentară' },
   after: { src: 'images/comparisons/compare-after.jpg', alt: 'Zâmbet după albirea dentară' },
+  // TODO: dacă înlocuiești cu fotografia reală a unui pacient (cu acordul lui scris), poți elimina mențiunea
+  note: 'Imagine ilustrativă (simulare). Rezultatele diferă de la pacient la pacient.',
 };
 
 export const BOOKING = {
@@ -157,8 +159,10 @@ export const BOOKING = {
   placeholders: { name: 'Ion Popescu', phone: '07xx xxx xxx', email: 'ion@exemplu.ro', service: 'Alege un serviciu', time: 'Alege ora', notes: 'Orice nelămurire sau cerință specifică...' },
   times: ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
   submit: 'Programează-te',
-  privacyBefore: 'Sunt de acord cu prelucrarea datelor conform',
-  privacyLink: 'Politicii de confidențialitate',
+  privacyBefore: 'Am citit',
+  privacyLink: 'Nota de informare privind prelucrarea datelor',
+  privacyAfter: 'și înțeleg că datele mele vor fi folosite pentru a fi contactat în legătură cu programarea.',
+  notesHint: 'Te rugăm să nu incluzi detalii medicale sensibile; le discutăm la consultație.',
   success: 'Mulțumim! Am primit cererea ta și te vom contacta în curând pentru confirmare.',
 };
 
@@ -246,10 +250,14 @@ export const FOOTER = {
   newsletterText: 'Primește sfaturi de îngrijire dentară, oferte speciale și noutăți direct în inbox.',
   newsletterPlaceholder: 'Adresa ta de email',
   newsletterSuccess: 'Mulțumim pentru abonare!',
+  newsletterConsent: 'Vreau să primesc pe email sfaturi și oferte D DENT. Mă pot dezabona oricând. Detalii în',
+  newsletterConsentLink: 'Politica de confidențialitate',
+  anpcSal: 'ANPC – SAL',
   copyright: 'D DENT. Toate drepturile rezervate.',
   legal: [
-    { label: 'Politica de confidențialitate', href: '#' }, // TODO: pagina reală
-    { label: 'Termeni și condiții', href: '#' }, // TODO: pagina reală
+    { label: 'Politica de confidențialitate', href: 'confidentialitate.html' },
+    { label: 'Politica de cookie-uri', href: 'cookies.html' },
+    { label: 'Termeni și condiții', href: 'termeni.html' },
     { label: 'Hartă site', href: '#' }, // TODO: sitemap real
   ],
 };

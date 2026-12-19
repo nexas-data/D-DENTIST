@@ -6,6 +6,7 @@ import { join, extname } from 'node:path';
 rmSync('artifact', { recursive: true, force: true });
 cpSync('out', 'artifact', { recursive: true });
 for (const f of ['404.html', '_not-found.html', '_not-found.txt', 'index.txt', '404']) rmSync(join('artifact', f), { recursive: true, force: true });
+for (const f of readdirSync('artifact')) if (f.endsWith('.txt')) rmSync(join('artifact', f));
 
 // Serverul de artefacte rezervă numele care încep cu „_”: _next -> assets, iar fișierele
 // nefolosite de App Router (_buildManifest, pages/_app, _not-found...) sunt eliminate.

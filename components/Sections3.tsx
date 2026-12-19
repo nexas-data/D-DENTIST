@@ -3,6 +3,7 @@
 import { CheckIcon, EnvelopeIcon, FacebookLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, MapPinIcon, MinusIcon, PaperPlaneTiltIcon, PhoneIcon, PlusIcon, SparkleIcon, TwitterLogoIcon, XIcon } from '@phosphor-icons/react';
 import { useState, type FormEvent } from 'react';
 import { BLOG, CONTACT, CTA, FAQ, FOOTER, HOURS, PRICING, SERVICE_ITEMS, SOCIAL } from '../lib/content';
+import { COMPANY, LEGAL_LINKS } from '../lib/legal';
 import { Logo } from './Header';
 import { PhoneButton } from './Sections1';
 import { ArrowButton, btn, Counter, Eyebrow, H2 } from './ui';
@@ -41,7 +42,7 @@ export function Pricing() {
                 ))}
               </ul>
               <a href="#programare" className={btn(p.featured ? 'primary' : 'outline', 'w-full')}>{PRICING.cta}</a>
-              <p className="mt-4 font-body text-xs italic text-foreground-muted">{PRICING.terms}</p>
+              <a href={LEGAL_LINKS.terms} className="mt-4 block font-body text-xs italic text-foreground-muted underline-offset-2 hover:text-primary hover:underline">{PRICING.terms}</a>
             </div>
           ))}
         </RevealGroup>
@@ -242,6 +243,10 @@ export function Footer() {
                     </button>
                   </div>
                 </div>
+                <label htmlFor="nl-consent" className="mt-3 flex cursor-pointer items-start gap-2 text-left font-body text-xs text-foreground/50">
+                  <input id="nl-consent" name="nl-consent" type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-primary" />
+                  <span>{FOOTER.newsletterConsent} <a className="underline hover:text-primary" href={LEGAL_LINKS.privacy}>{FOOTER.newsletterConsentLink}</a>.</span>
+                </label>
                 {subscribed && <p role="status" className="mt-3 text-sm text-primary">{FOOTER.newsletterSuccess}</p>}
               </form>
             </div>
@@ -249,9 +254,15 @@ export function Footer() {
         </div>
         <div className="border-t border-foreground/10 bg-[#e1eafe]">
           <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-6 text-sm text-foreground/50 md:flex-row">
-            <p>© {new Date().getFullYear()} {FOOTER.copyright}</p>
-            <div className="flex flex-wrap justify-center gap-6">
+            <div className="text-center md:text-left">
+              <p>© {new Date().getFullYear()} {FOOTER.copyright}</p>
+              {/* date de identificare (Legea 365/2002, Legea 26/1990) — vezi lib/legal.ts */}
+              <p className="mt-1 text-xs">{COMPANY.legalName} · CUI {COMPANY.cui} · {COMPANY.regCom} · Capital social {COMPANY.capital} · {COMPANY.cmsr} · Membru CMSR</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               {FOOTER.legal.map((l) => <a key={l.label} className="transition-colors duration-fast hover:text-primary" href={l.href}>{l.label}</a>)}
+              {/* TODO: înlocuiește cu pictograma oficială SAL (descarc-o de pe anpc.ro și găzduiește-o local, nu prin link direct) */}
+              <a className="rounded border border-foreground/20 px-2 py-1 text-xs font-medium transition-colors duration-fast hover:border-primary hover:text-primary" href={LEGAL_LINKS.anpcSal} target="_blank" rel="noopener noreferrer">{FOOTER.anpcSal}</a>
             </div>
           </div>
         </div>

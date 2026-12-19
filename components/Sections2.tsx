@@ -4,6 +4,7 @@ import { CalendarBlankIcon, ChatTextIcon, ClockIcon, EnvelopeIcon, PhoneIcon, Qu
 import { AnimatePresence, animate, motion, useInView, useReducedMotion, type AnimationPlaybackControls } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { BOOKING, COMPARISON, SERVICE_ITEMS, TESTIMONIALS } from '../lib/content';
+import { LEGAL_LINKS } from '../lib/legal';
 import { ArrowButton, btn, Eyebrow, H2, Marquee } from './ui';
 import { CurtainImage, ParallaxColumn, Reveal, RevealGroup, SplitHeading } from './motion';
 
@@ -108,6 +109,7 @@ export function Comparison() {
             </div>
           </div>
         </div>
+        <p className="mt-3 text-center font-body text-xs italic text-foreground/50">{COMPARISON.note}</p>
       </div>
     </section>
   );
@@ -186,12 +188,13 @@ export function Booking() {
                   </Field>
                 </div>
                 <Field id="notes" label={L.notes} optional top icon={<ChatTextIcon size={16} aria-hidden />}>
-                  <textarea className={`${input} resize-none pl-10 pr-4`} id="notes" name="notes" rows={3} placeholder={P.notes} />
+                  <textarea className={`${input} resize-none pl-10 pr-4`} id="notes" name="notes" rows={3} placeholder={P.notes} aria-describedby="notes-hint" />
+                  <p id="notes-hint" className="mt-2 font-body text-xs text-foreground/50">{BOOKING.notesHint}</p>
                 </Field>
                 <button className={btn('primary', 'w-full')} type="submit">{BOOKING.submit}</button>
-                <label htmlFor="privacy" className="flex cursor-pointer items-center justify-center gap-2 text-center font-body text-xs text-foreground/50">
-                  <input id="privacy" name="privacy" type="checkbox" required className="h-4 w-4 shrink-0 cursor-pointer accent-primary" />
-                  <span>{BOOKING.privacyBefore} <a className="underline hover:text-primary" href="#">{BOOKING.privacyLink}</a></span>
+                <label htmlFor="privacy" className="flex cursor-pointer items-start justify-center gap-2 font-body text-xs text-foreground/50">
+                  <input id="privacy" name="privacy" type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-primary" />
+                  <span>{BOOKING.privacyBefore} <a className="underline hover:text-primary" href={LEGAL_LINKS.privacy} target="_blank" rel="noopener">{BOOKING.privacyLink}</a> {BOOKING.privacyAfter}</span>
                 </label>
                 <AnimatePresence>
                   {sent && (

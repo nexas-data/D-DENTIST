@@ -6,9 +6,9 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { BRAND, CONTACT, NAV, SOCIAL } from '../lib/content';
 import { btn } from './ui';
 
-export function Logo() {
+export function Logo({ href = "#acasa" }: { href?: string }) {
   return (
-    <a className="flex items-center" href="#acasa" aria-label={`${BRAND} – acasă`}>
+    <a className="flex items-center" href={href} aria-label={`${BRAND} – acasă`}>
       <div className="flex items-center gap-2">
         <ToothIcon size={32} weight="fill" className="text-primary" aria-hidden />
         <div className="flex flex-col">

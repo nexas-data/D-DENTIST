@@ -118,3 +118,10 @@ grep -rn TODO lib components
   Scorul de Performanță nu poate fi calculat în container (Chromium-ul headless nu raportează LCP stabil).
 - Testate automat: dropdown-uri, header la scroll, meniu mobil + derulare la ancore, contoare, acordeon FAQ,
   slider înainte/după (mouse + tastatură), modal video (Escape), trimiterea formularului, toate ancorele interne.
+
+## Pagini legale
+
+- `confidentialitate.html`, `cookies.html`, `termeni.html` (sursa: `app/confidentialitate`, `app/cookies`, `app/termeni`), cu machetă comună în `components/LegalPage.tsx`.
+- Datele firmei (denumire, CUI, Reg. Com., aviz CMSR, email GDPR etc.) sunt **date de test** în `lib/legal.ts`. Caută „TODO”.
+- Pe pagina principală: text de informare și link la formularul de programare, notă la „Note suplimentare”, bifă de consimțământ la newsletter, date de identificare și link ANPC – SAL în subsol, mențiunea „imagine ilustrativă” la înainte/după, link la termeni la prețuri.
+- Auditul complet: `docs/AUDIT-LEGAL.md`. Textele trebuie verificate juridic înainte de lansare.
