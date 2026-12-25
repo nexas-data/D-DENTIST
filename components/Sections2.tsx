@@ -1,7 +1,8 @@
 'use client';
+import { useMotionPreference } from './useMotionPreference';
 
 import { CalendarBlankIcon, ChatTextIcon, ClockIcon, EnvelopeIcon, PhoneIcon, QuotesIcon, UserIcon } from '@phosphor-icons/react';
-import { AnimatePresence, animate, motion, useInView, useReducedMotion, type AnimationPlaybackControls } from 'framer-motion';
+import { AnimatePresence, animate, motion, useInView, type AnimationPlaybackControls } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { BOOKING, COMPARISON, SERVICE_ITEMS, TESTIMONIALS } from '../lib/content';
 import { LEGAL_LINKS } from '../lib/legal';
@@ -69,7 +70,7 @@ export function Comparison() {
   const dragging = useRef(false);
   // la prima apariție, mânerul alunecă singur stânga-dreapta, ca să invite la interacțiune
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const sweep = useRef<AnimationPlaybackControls | null>(null);
   const touched = useRef(false);
   useEffect(() => {

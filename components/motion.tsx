@@ -1,4 +1,5 @@
 'use client';
+import { useMotionPreference } from './useMotionPreference';
 
 /* Animații la scroll pentru D DENT.
    - Reveal / RevealGroup: apariție cu ridicare (fade + translate), în cascadă.
@@ -9,7 +10,7 @@
    - ParallaxColumn: coloanele de testimoniale se mișcă în sensuri opuse la scroll.
    Toate respectă „prefers-reduced-motion”. */
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { Children, createElement, useEffect, useRef, useState, type ReactNode } from 'react';
 
 const EASE = [0.16, 1, 0.3, 1] as const;          // ieșire lină
@@ -20,7 +21,7 @@ const VIEW = { once: true, amount: 0.25 } as const;
 export function Reveal({ children, delay = 0, y = 32, className = '', as = 'div' }: {
   children: ReactNode; delay?: number; y?: number; className?: string; as?: 'div' | 'li' | 'p' | 'figure' | 'article';
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const M = motion[as];
   if (reduce) return createElement(as, { className }, children);
   return (
@@ -34,7 +35,7 @@ export function Reveal({ children, delay = 0, y = 32, className = '', as = 'div'
 export function RevealGroup({ children, className = '', itemClassName = '', stagger = 0.1, y = 40, as = 'div', itemAs = 'div' }: {
   children: ReactNode; className?: string; itemClassName?: string; stagger?: number; y?: number; as?: 'div' | 'ul'; itemAs?: 'div' | 'li';
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const items = Children.toArray(children);
   if (reduce) return createElement(as, { className }, items.map((c, i) => createElement(itemAs, { key: i, className: itemClassName }, c)));
   const G = motion[as], I = motion[itemAs];
@@ -53,7 +54,7 @@ export function RevealGroup({ children, className = '', itemClassName = '', stag
 export function SplitHeading({ text, className = '', as = 'h2', onLoad = false, delay = 0 }: {
   text: string; className?: string; as?: 'h1' | 'h2'; onLoad?: boolean; delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   if (reduce) return createElement(as, { className }, text);
   const words = text.split(' ');
   const M = motion[as];
@@ -77,7 +78,7 @@ export function SplitHeading({ text, className = '', as = 'h2', onLoad = false, 
 export function CurtainImage({ src, alt, className = '', imgClassName = '', delay = 0, from = 'left' }: {
   src: string; alt: string; className?: string; imgClassName?: string; delay?: number; from?: 'left' | 'bottom';
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const img = <img className={`absolute inset-0 h-full w-full object-cover ${imgClassName}`} src={src} alt={alt} loading="lazy" />;
   if (reduce) return <div className={`relative overflow-hidden ${className}`}>{img}</div>;
   const hidden = from === 'left' ? { x: '0%' } : { y: '0%' };
@@ -100,7 +101,7 @@ function Word({ children, progress, range }: { children: string; progress: Motio
 
 export function ScrollHighlight({ text, className = '' }: { text: string; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] });
   if (reduce) return <h2 className={className}>{text}</h2>;
   const words = text.split(' ');
@@ -119,7 +120,7 @@ export function ScrollHighlight({ text, className = '' }: { text: string; classN
 /* ---------- Bandă care se lărgește la scroll ---------- */
 export function ExpandOnScroll({ children, background, className = '' }: { children: ReactNode; background: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.2'] });
   const inset = useTransform(scrollYProgress, [0, 1], [12, 0]);
   const radius = useTransform(scrollYProgress, [0, 1], [48, 16]);
@@ -138,7 +139,7 @@ export function ExpandOnScroll({ children, background, className = '' }: { child
 /* ---------- Coloane cu parallax opus ---------- */
 export function ParallaxColumn({ children, className = '', distance = 60 }: { children: ReactNode; className?: string; distance?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
   // doar pe ecrane late: pe mobil coloanele sunt una sub alta și s-ar suprapune

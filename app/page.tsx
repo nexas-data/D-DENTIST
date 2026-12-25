@@ -1,12 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useEffect } from 'react';
 import Header from '../components/Header';
 import { About, Hero, Services, Team } from '../components/Sections1';
 import { Booking, Comparison, Testimonials } from '../components/Sections2';
 import { Blog, Cta, Faq, Footer, Pricing } from '../components/Sections3';
 
 export default function Home() {
+  useEffect(() => { document.dispatchEvent(new Event('demo-ready')) }, [])
   return (
     <div className="flex min-h-screen flex-col">
       <Header />

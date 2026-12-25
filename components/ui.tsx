@@ -1,7 +1,8 @@
 'use client';
+import { useMotionPreference } from './useMotionPreference';
 
 import { ArrowRightIcon } from '@phosphor-icons/react';
-import { animate, useInView, useReducedMotion } from 'framer-motion';
+import { animate, useInView } from 'framer-motion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 const base =
@@ -40,7 +41,7 @@ export const H2 = 'text-4xl md:text-5xl lg:text-6xl font-heading leading-tight m
 export function Counter({ value, suffix = '', duration = 2.6 }: { value: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.8 });
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const [n, setN] = useState(value);
   const started = useRef(false);
   useEffect(() => { if (!reduce && !started.current) setN(0); }, [reduce]);
